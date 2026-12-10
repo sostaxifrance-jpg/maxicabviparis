@@ -183,9 +183,9 @@ const sheet = document.getElementById("sheet");
 const Q = {fr:"Devis / Réserver",en:"Quote / Book",es:"Presupuesto / Reservar"};
 const WQ = {fr:"Quand souhaitez-vous partir ?",en:"When would you like to leave?",es:"¿Cuándo desea salir?"};
 const W = {
-  fr:[["Immédiat","prise en charge sous 20 min"],["Dans 30 min",""],["Dans 1 heure",""],["À l'avance","date et heure"]],
-  en:[["Now","pick-up within 20 min"],["In 30 min",""],["In 1 hour",""],["In advance","date and time"]],
-  es:[["Inmediato","recogida en 20 min"],["En 30 min",""],["En 1 hora",""],["Con antelación","fecha y hora"]]};
+  fr:[["Immédiat","30 minutes maximum"],["À l'avance","date et heure"]],
+  en:[["Now","30 minutes max"],["In advance","date and time"]],
+  es:[["Inmediato","30 minutos máximo"],["Con antelación","fecha y hora"]]};
 const ASK = {
   fr:["📍 Écrivez l'adresse exacte de prise en charge (numéro, rue, ville), plus précise que la géolocalisation, puis votre destination :","📍 Adresse de prise en charge, destination, date et heure souhaitées :"],
   en:["📍 Please type the exact pick-up address (number, street, city), more accurate than GPS location, then your destination:","📍 Pick-up address, destination, preferred date and time:"],
@@ -194,7 +194,7 @@ let curN = 0, curW = 0;
 function msg(){
   const s = S[curN], w = W[cur][curW];
   const lab = {fr:"Départ",en:"Departure",es:"Salida"}[cur];
-  return T[cur].hello + s[cur][0] + "\n" + lab + " : " + w[0] + (w[1] ? " (" + w[1] + ")" : "") + "\n" + ASK[cur][curW === 3 ? 1 : 0];
+  return T[cur].hello + s[cur][0] + "\n" + lab + " : " + w[0] + (w[1] ? " (" + w[1] + ")" : "") + "\n" + ASK[cur][curW === 1 ? 1 : 0];
 }
 function drawPills(){
   document.getElementById("wq").textContent = WQ[cur];
