@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAXI CAB VIP Paris – Van Mercedes Classe V premium</title>
-<meta name="description" content="Van Mercedes Classe V 7 places à Paris : aéroports (CDG, Orly, Beauvais, Le Bourget), gares, Disneyland, city tour, mise à disposition, longue distance. Devis gratuit 24h/24 sur WhatsApp.">
+<meta name="description" content="Van Mercedes Classe V 7 places à Paris : aéroports Roissy CDG, Orly, Le Bourget (jets privés), Beauvais, gares, Disneyland, city tour, mise à disposition, longue distance. Devis gratuit 24h/24 sur WhatsApp.">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="canonical" href="https://maxicabviparis.com/">
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -141,6 +141,7 @@ const T = {
 
 const I = {
   aeroports:'<path d="M4 34l14-2 12-18c2-3 6-3 6 1l-6 17 16-1 5-6h4l-2 9 2 9h-4l-5-6-16-1 6 17c0 4-4 4-6 1L18 36 4 34z"/>',
+  bourget:'<g transform="translate(3 -4) rotate(-22 32 32) scale(.9)"><path d="M4 34l14-2 12-18c2-3 6-3 6 1l-6 17 16-1 5-6h4l-2 9 2 9h-4l-5-6-16-1 6 17c0 4-4 4-6 1L18 36 4 34z"/></g><path d="M6 56h52M14 60h36" stroke-width="1.8"/>',
   gares:'<rect x="16" y="6" width="32" height="40" rx="8"/><path d="M16 28h32M22 52l-6 8M42 52l6 8M22 14h20"/><circle cx="24" cy="37" r="2"/><circle cx="40" cy="37" r="2"/>',
   dispo:'<path d="M14 22h36l-3 34H17z"/><path d="M24 22v-6a8 8 0 0 1 16 0v6"/>',
   parcs:'<circle cx="18" cy="28" r="13" stroke-width="1.8"/><path d="M18 15v26M5 28h26M9 19l18 18M27 19L9 37M18 28l-8 30M18 28l8 30M6 58h24" stroke-width="1.6"/><path d="M36 58V38l4-8 4 8v20M44 58V44h8v14M52 58V34l4-10 4 10v24M46 58v-6q2-3 4 0v6M40 30v-4M56 24v-4" stroke-width="1.8"/>',
@@ -150,7 +151,8 @@ const I = {
 };
 
 const S = [
-  {img:"aeroports",fr:["Aéroports","Charles de Gaulle, Orly, Beauvais, Le Bourget. Suivi du vol, accueil après la douane à votre nom."],en:["Airports","Charles de Gaulle, Orly, Beauvais, Le Bourget. Flight tracking, met after customs with your name sign."],es:["Aeropuertos","Charles de Gaulle, Orly, Beauvais, Le Bourget. Seguimiento del vuelo, recibimiento tras la aduana con su nombre."]},
+  {img:"aeroports",fr:["Roissy CDG & Orly","Charles de Gaulle (CDG) et Orly (ORY). Suivi du vol, accueil après la douane avec pancarte à votre nom."],en:["Roissy CDG & Orly","Charles de Gaulle (CDG) and Orly (ORY). Flight tracking, met after customs with your name sign."],es:["Roissy CDG y Orly","Charles de Gaulle (CDG) y Orly (ORY). Seguimiento del vuelo, recibimiento tras la aduana con su nombre."]},
+  {img:"bourget",fr:["Le Bourget & Beauvais","Le Bourget (LBG), jets privés : accueil au terminal d'aviation d'affaires. Beauvais (BVA), vols low cost."],en:["Le Bourget & Beauvais","Le Bourget (LBG), private jets: pick-up at the business aviation terminal. Beauvais (BVA), low-cost flights."],es:["Le Bourget y Beauvais","Le Bourget (LBG), jets privados: recogida en la terminal de aviación de negocios. Beauvais (BVA), vuelos low cost."]},
   {img:"gares",fr:["Gares","Toutes les gares d'Île-de-France. Accueil à l'arrivée, aide aux bagages."],en:["Train stations","Every Paris-area station. Pick-up on arrival, luggage help."],es:["Estaciones","Todas las estaciones de París. Recogida a la llegada, ayuda con el equipaje."]},
   {img:"dispo",fr:["Mise à disposition","Chauffeur à l'heure : Galeries Lafayette, La Vallée Village, rendez-vous."],en:["Hourly & shopping","Chauffeur by the hour: Galeries Lafayette, La Vallée Village, meetings."],es:["Por horas y compras","Chófer por horas: Galeries Lafayette, La Vallée Village, citas."]},
   {img:"parcs",fr:["Parcs d'attractions","Disneyland Paris, Parc Astérix. Siège bébé sur demande."],en:["Theme parks","Disneyland Paris, Parc Astérix. Baby seat on request."],es:["Parques temáticos","Disneyland Paris, Parc Astérix. Silla de bebé bajo petición."]},
