@@ -30,6 +30,57 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+#intro{position:fixed;inset:0;z-index:50;background:#030304;display:grid;place-items:center;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .orb{position:absolute;width:min(130vw,900px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(214,180,106,.10);animation:spin 40s linear infinite}
+#intro .orb:nth-child(2){width:min(95vw,640px);border-style:dashed;border-color:rgba(214,180,106,.14);animation-duration:28s;animation-direction:reverse}
+#intro .orb:nth-child(3){width:min(62vw,420px);border-color:rgba(243,223,166,.08);animation-duration:18s}
+#intro .orb::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px 3px rgba(243,223,166,.7)}
+#intro .glow{position:absolute;width:520px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(214,180,106,.22),transparent);filter:blur(10px);animation:breathe 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{opacity:.45;transform:scale(1.08)}}
+@keyframes ring{to{--a:360deg}}
+.board{position:relative;z-index:2;cursor:pointer;border:0;padding:0;width:min(84vw,340px);aspect-ratio:1.55;border-radius:50%;
+ background:radial-gradient(60% 55% at 38% 28%,#3a3a3d 0%,#18181a 38%,#0b0b0c 70%,#050506 100%);
+ box-shadow:inset 0 10px 22px rgba(255,255,255,.07),inset 0 -18px 30px rgba(0,0,0,.85),inset 0 0 0 1.5px rgba(214,180,106,.55),0 30px 60px rgba(0,0,0,.8),0 0 60px rgba(214,180,106,.18);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;animation:float 4s ease-in-out infinite}
+.board::before{content:"";position:absolute;left:18%;top:9%;width:42%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent);filter:blur(2px);pointer-events:none}
+.board::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(243,223,166,.55);animation:pulse 2.2s ease-out infinite;pointer-events:none}
+.board img{width:34%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px rgba(214,180,106,.6),0 6px 18px rgba(0,0,0,.7)}
+.board b{font:400 clamp(20px,6vw,27px)/1 Marcellus,serif;letter-spacing:.05em;color:var(--gold2);text-shadow:0 0 14px rgba(243,223,166,.35)}
+.board i{font:500 10.5px Jost,sans-serif;font-style:normal;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);padding-left:.38em}
+.board:hover,.board:focus-visible{transform:scale(1.05);outline:none;box-shadow:inset 0 10px 22px rgba(255,255,255,.09),inset 0 -18px 30px rgba(0,0,0,.85),inset 0 0 0 1.5px rgba(243,223,166,.9),0 30px 60px rgba(0,0,0,.8),0 0 80px rgba(214,180,106,.35)}
+.board:active{transform:scale(.97)}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pulse{0%{transform:scale(.96);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+.tap{position:relative;z-index:2;margin-top:34px;font:500 12px Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+#intro .stack{display:flex;flex-direction:column;align-items:center}
+#intro.go .board{transform:scale(1.7);opacity:0;animation:none;transition:transform .8s ease,opacity .6s ease}
+#intro .tag{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));font:500 11px Jost,sans-serif;letter-spacing:.5em;color:rgba(214,180,106,.55);padding-left:.5em}
+</style>
+<div id="intro" role="dialog" aria-label="Welcome on board">
+  <div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="glow"></div>
+  <div class="stack"><button class="board" id="board" type="button" aria-label="Welcome on board"><img src="img/icon.png" alt=""><b>Welcome on board</b><i id="boardsub">Bienvenue à bord</i></button><div class="tap" id="tap">Touchez pour entrer</div></div>
+  <div class="tag">MAXI CAB VIP · PARIS</div>
+</div>
+<script>
+(function(){
+  var l=(navigator.language||"fr").slice(0,2).toLowerCase();
+  try{var sv=localStorage.getItem("mcv-lang");if(sv)l=sv;}catch(e){}
+  var sub={fr:"Bienvenue à bord",es:"Bienvenido a bordo",en:"MAXI CAB VIP"};var tap={fr:"Touchez pour entrer",es:"Toque para entrar",en:"Tap to enter"};
+  document.getElementById("boardsub").textContent=sub[l]||sub.en;document.getElementById("tap").textContent="▲  "+(tap[l]||tap.en);
+  var intro=document.getElementById("intro");
+  document.body.style.overflow="hidden";
+  document.getElementById("board").addEventListener("click",function(){
+    intro.classList.add("go");
+    setTimeout(function(){intro.classList.add("out");document.body.style.overflow="";},450);
+    setTimeout(function(){intro.remove();},1500);
+  });
+})();
+</script>
 
 <style>
 .top{display:flex;justify-content:flex-end;gap:8px;padding:16px max(5vw,16px) 0;max-width:1000px;margin:auto}
