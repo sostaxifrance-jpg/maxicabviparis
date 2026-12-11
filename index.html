@@ -168,6 +168,24 @@ section{padding:72px 0}
 .w h3{font:400 20px Marcellus,serif;margin:0 0 6px}
 .w p{margin:0;color:var(--mute);font-size:15px}
 
+/* Avis */
+.avis{background:radial-gradient(120% 80% at 50% 0%,rgba(214,180,106,.10),transparent 60%),#0b0b0c;border-top:1px solid #2a241a;border-bottom:1px solid #2a241a}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px;margin:28px 0 8px}
+.big{font:400 clamp(64px,16vw,96px)/1 Marcellus,serif;color:var(--gold2);text-shadow:0 0 30px rgba(214,180,106,.25)}
+.big small{font-size:.32em;color:var(--mute);margin-left:4px}
+.stars{color:var(--gold);font-size:22px;letter-spacing:4px}
+.score p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.score b{color:var(--gold2);font-weight:500}
+.revs{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:26px}
+@media(min-width:640px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.revs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rev{margin:0;border:1px solid rgba(214,180,106,.25);border-radius:18px;padding:22px;background:rgba(21,20,22,.7)}
+.rev .stars{font-size:15px;letter-spacing:3px}
+.rev blockquote{margin:10px 0 0;font:400 18px/1.45 Marcellus,serif;color:#eee}
+.rev blockquote::before{content:"« ";color:var(--gold)}.rev blockquote::after{content:" »";color:var(--gold)}
+.rev[lang=en] blockquote::before{content:"“"}.rev[lang=en] blockquote::after{content:"”"}
+.note{margin:22px 0 0;font-size:12.5px;color:#8b857a;max-width:60em}
+
 /* Véhicule */
 .veh{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:center}
 @media(min-width:900px){.veh{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -216,7 +234,7 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon.png" alt="">MAXI CAB VIP</a>
     <nav class="nav" aria-label="Menu">
-      <a href="#services" data-t="n1">Services</a><a href="#vehicule" data-t="n2">Véhicule</a><a href="#etapes" data-t="n3">Réservation</a><a href="#faq" data-t="n4">Questions</a><a href="#contact" data-t="n5">Contact</a>
+      <a href="#services" data-t="n1">Services</a><a href="#vehicule" data-t="n2">Véhicule</a><a href="#avis" data-t="n6">Avis</a><a href="#etapes" data-t="n3">Réservation</a><a href="#faq" data-t="n4">Questions</a><a href="#contact" data-t="n5">Contact</a>
     </nav>
     <div class="langs" role="group" aria-label="Langue / Language / Idioma">
       <button class="lang" data-l="fr">FR</button><button class="lang" data-l="en">EN</button><button class="lang" data-l="es">ES</button>
@@ -232,7 +250,7 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
     <h1 data-t="h1">Votre chauffeur privé à Paris</h1>
     <p data-t="hp">Mercedes Classe V 7 places pour vos transferts aéroports et gares, vos visites et vos longues distances. Devis gratuit sur WhatsApp, 24h/24.</p>
     <div class="acts"><a class="btn gold" href="#devis" data-t="b1">Demander un devis</a><a class="btn line" href="#services" data-t="b2">Nos services</a></div>
-    <ul class="trust"><li data-t="t1">Taxi parisien professionnel</li><li data-t="t2">Suivi des vols en temps réel</li><li data-t="t3">Disponible 24h/24, 7j/7</li><li data-t="t4">Français · English · Español</li></ul>
+    <ul class="trust"><li data-t="t0">★ 4,99/5 · 101 avis clients</li><li data-t="t1">Taxi parisien professionnel</li><li data-t="t2">Suivi des vols en temps réel</li><li data-t="t3">Disponible 24h/24, 7j/7</li><li data-t="t4">Français · English · Español</li></ul>
   </div>
 </div>
 
@@ -283,6 +301,26 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
       <p class="lead" data-t="vl">Un van haut de gamme, spacieux et silencieux, pensé pour les familles, les groupes et les voyageurs d'affaires.</p>
       <ul class="spec" id="spec"></ul>
     </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <div class="eyebrow" data-t="ae">Avis clients</div>
+    <h2 class="sec" data-t="ah">Nos clients en parlent mieux que nous</h2>
+    <div class="score rv">
+      <div class="big">4,99<small>/5</small></div>
+      <div><div class="stars" aria-hidden="true">★★★★★</div><p data-t="as1">101 notes de clients sur les 12 derniers mois</p><p><b data-t="as2">25 notes sur 26 à 5 étoiles</b> <span data-t="as3">ces 90 derniers jours</span></p></div>
+    </div>
+    <div class="revs">
+      <figure class="rev rv" lang="fr"><div class="stars" aria-label="5/5">★★★★★</div><blockquote>Chauffeur hyper gentil et serviable. On se sent en confiance. Merci.</blockquote></figure>
+      <figure class="rev rv" lang="en"><div class="stars" aria-label="5/5">★★★★★</div><blockquote>One of the best drivers in a long time. Very courteous- provided perfect support of our luggage. Was conscious of our train departure time and even helped us arrive earlier than the quoted-drop off time. Great job !</blockquote></figure>
+      <figure class="rev rv" lang="fr"><div class="stars" aria-label="5/5">★★★★★</div><blockquote>Top chauffeur, aimable et véhicule très propre / confortable</blockquote></figure>
+      <figure class="rev rv" lang="en"><div class="stars" aria-label="5/5">★★★★★</div><blockquote>One of the best drivers in town !</blockquote></figure>
+      <figure class="rev rv" lang="fr"><div class="stars" aria-label="5/5">★★★★★</div><blockquote>Conducteur très sympathique et au top</blockquote></figure>
+      <figure class="rev rv" lang="fr"><div class="stars" aria-label="5/5">★★★★★</div><blockquote>Chauffeur très agréable</blockquote></figure>
+    </div>
+    <p class="note" data-t="an">Notes et commentaires laissés par des clients à la fin de leur course avec notre chauffeur, sur l'application d'une centrale de réservation de taxis parisiens. Statistiques au 11 décembre 2026. Commentaires reproduits tels qu'ils ont été écrits, dans leur langue d'origine.</p>
   </div>
 </section>
 
@@ -345,7 +383,7 @@ const wa = t => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const T = {
-fr:{n1:"Services",n2:"Véhicule",n3:"Réservation",n4:"Questions",n5:"Contact",book:"Réserver",
+fr:{n1:"Services",n2:"Véhicule",n3:"Réservation",n4:"Questions",n5:"Contact",n6:"Avis",book:"Réserver",t0:"★ 4,99/5 · 101 avis clients",ae:"Avis clients",ah:"Nos clients en parlent mieux que nous",as1:"101 notes de clients sur les 12 derniers mois",as2:"25 notes sur 26 à 5 étoiles",as3:"ces 90 derniers jours",an:"Notes et commentaires laissés par des clients à la fin de leur course avec notre chauffeur, sur l'application d'une centrale de réservation de taxis parisiens. Statistiques au 11 décembre 2026. Commentaires reproduits tels qu'ils ont été écrits, dans leur langue d'origine.",
 eye:"Taxi VIP · Paris & Île-de-France",h1:"Votre chauffeur privé à Paris",hp:"Mercedes Classe V 7 places pour vos transferts aéroports et gares, vos visites et vos longues distances. Devis gratuit sur WhatsApp, 24h/24.",
 b1:"Demander un devis",b2:"Nos services",t1:"Taxi parisien professionnel",t2:"Suivi des vols en temps réel",t3:"Disponible 24h/24, 7j/7",t4:"Français · English · Español",
 fh:"Demande de devis",fl:"Remplissez en 30 secondes : votre demande part sur WhatsApp et vous recevez le prix avant le départ.",ls:"Service",lw:"Quand ?",lf:"Adresse de prise en charge",lt:"Destination",ld:"Date",lh:"Heure",lp:"Passagers",lb:"Bagages",ln:"Votre nom",lc:"Siège bébé ou rehausseur",send:"Envoyer sur WhatsApp",fs2:"Gratuit et sans engagement.",
@@ -357,7 +395,7 @@ ce:"Contact",ch:"Une question ? Écrivez-nous",cl:"Réponse rapide sur WhatsApp,
 ml:"Mentions légales",m1:"Éditeur et directeur de la publication",m2:"entreprise individuelle",m3:"Contact",m4:"Hébergement",m6:"Directeur de la publication",m7:"Activité réglementée (taxi parisien), autorisation délivrée par",m5:"Ce site ne dépose aucun cookie de suivi. Seule votre langue préférée est mémorisée sur votre appareil.",close:"Fermer",
 hello:"Bonjour MAXI CAB VIP, je souhaite un devis.",free:"Bonjour MAXI CAB VIP, j'aimerais un renseignement.",
 lm:"Terminal ou gare",mpl:"Point de rencontre",k:{mp:"Point de rencontre",place:"Terminal / gare",svc:"Service",from:"Départ",to:"Destination",when:"Quand",pax:"Passagers",bags:"Bagages",child:"Siège enfant",yes:"oui",name:"Nom",on:"le",at:"à"}},
-en:{n1:"Services",n2:"Vehicle",n3:"Booking",n4:"FAQ",n5:"Contact",book:"Book",
+en:{n1:"Services",n2:"Vehicle",n3:"Booking",n4:"FAQ",n5:"Contact",n6:"Reviews",book:"Book",t0:"★ 4.99/5 · 101 customer reviews",ae:"Customer reviews",ah:"Our customers say it better than we do",as1:"101 customer ratings over the last 12 months",as2:"25 out of 26 ratings at 5 stars",as3:"in the last 90 days",an:"Ratings and comments left by customers at the end of their ride with our chauffeur, on the app of a Paris taxi booking company. Figures as of 11 December 2026. Comments are shown exactly as written, in their original language.",
 eye:"VIP taxi · Paris & Île-de-France",h1:"Your private chauffeur in Paris",hp:"A 7-seat Mercedes V-Class for airport and station transfers, sightseeing and long-distance trips. Free quote on WhatsApp, 24/7.",
 b1:"Get a quote",b2:"Our services",t1:"Professional Paris taxi",t2:"Real-time flight tracking",t3:"Available 24/7",t4:"Français · English · Español",
 fh:"Request a quote",fl:"It takes 30 seconds: your request is sent via WhatsApp and you get the price before your ride.",ls:"Service",lw:"When?",lf:"Pick-up address",lt:"Destination",ld:"Date",lh:"Time",lp:"Passengers",lb:"Luggage",ln:"Your name",lc:"Baby seat or booster",send:"Send via WhatsApp",fs2:"Free, no obligation.",
@@ -369,7 +407,7 @@ ce:"Contact",ch:"Any questions? Message us",cl:"Quick replies on WhatsApp, day a
 ml:"Legal notice",m1:"Publisher and publication director",m2:"sole proprietorship",m3:"Contact",m4:"Hosting",m6:"Publication director",m7:"Regulated activity (Paris taxi), licence issued by",m5:"This site uses no tracking cookies. Only your preferred language is stored on your device.",close:"Close",
 hello:"Hello MAXI CAB VIP, I'd like a quote.",free:"Hello MAXI CAB VIP, I have a question.",
 lm:"Terminal or station",mpl:"Meeting point",k:{mp:"Meeting point",place:"Terminal / station",svc:"Service",from:"Pick-up",to:"Destination",when:"When",pax:"Passengers",bags:"Luggage",child:"Child seat",yes:"yes",name:"Name",on:"on",at:"at"}},
-es:{n1:"Servicios",n2:"Vehículo",n3:"Reserva",n4:"Preguntas",n5:"Contacto",book:"Reservar",
+es:{n1:"Servicios",n2:"Vehículo",n3:"Reserva",n4:"Preguntas",n5:"Contacto",n6:"Opiniones",book:"Reservar",t0:"★ 4,99/5 · 101 opiniones de clientes",ae:"Opiniones de clientes",ah:"Nuestros clientes lo dicen mejor que nosotros",as1:"101 valoraciones de clientes en los últimos 12 meses",as2:"25 de 26 valoraciones con 5 estrellas",as3:"en los últimos 90 días",an:"Valoraciones y comentarios dejados por clientes al final de su trayecto con nuestro chófer, en la aplicación de una central de reservas de taxis de París. Cifras a 11 de diciembre de 2026. Comentarios reproducidos tal como se escribieron, en su idioma original.",
 eye:"Taxi VIP · París e Île-de-France",h1:"Su chófer privado en París",hp:"Mercedes Clase V de 7 plazas para traslados a aeropuertos y estaciones, visitas turísticas y viajes de larga distancia. Presupuesto gratuito por WhatsApp, 24 h.",
 b1:"Pedir presupuesto",b2:"Nuestros servicios",t1:"Taxi profesional de París",t2:"Seguimiento de vuelos en tiempo real",t3:"Disponible 24 h, 7 días",t4:"Français · English · Español",
 fh:"Solicite su presupuesto",fl:"Solo 30 segundos: su solicitud se envía por WhatsApp y recibe el precio antes del trayecto.",ls:"Servicio",lw:"¿Cuándo?",lf:"Dirección de recogida",lt:"Destino",ld:"Fecha",lh:"Hora",lp:"Pasajeros",lb:"Maletas",ln:"Su nombre",lc:"Silla de bebé o alzador",send:"Enviar por WhatsApp",fs2:"Gratis y sin compromiso.",
