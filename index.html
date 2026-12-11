@@ -175,7 +175,7 @@ h1{font:400 clamp(30px,8vw,46px)/1.08 Marcellus,serif;margin:0 0 8px;text-wrap:b
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.5-.2z"/></svg>
     <span data-t="cta">Écrire au chauffeur</span>
   </a>
-  <small>© MAXI CAB PARIS VIP</small>
+  <small>© MAXI CAB VIP · Paris</small>
 </footer>
 
 <script>
@@ -183,9 +183,9 @@ h1{font:400 clamp(30px,8vw,46px)/1.08 Marcellus,serif;margin:0 0 8px;text-wrap:b
 const PHONE = "33632989451"; // numéro pro WhatsApp Business MAXI CAB VIP
 
 const T = {
-  fr:{title:"Bienvenue à bord",sub:"Choisissez votre trajet, recevez votre devis sur WhatsApp.",c1:"Mercedes V-Class • 7 places",c2:"Devis gratuit",c3:"24h/24 • 7j/7",c4:"Illimité à bord",c5:"220 V",c6:"Siège bébé & rehausseur",cta:"Écrire au chauffeur",note:"Images de démonstration : les photos MAXI CAB VIP viendront à leur place.",hello:"Bonjour MAXI CAB VIP, je souhaite un devis / une réservation : ",free:"Bonjour MAXI CAB VIP, j'ai une question."},
-  en:{title:"Welcome aboard",sub:"Choose your ride, get your quote on WhatsApp.",c1:"Mercedes V-Class • 7 seats",c2:"Free quote",c3:"24/7",c4:"Unlimited on board",c5:"220 V",c6:"Baby seat & booster",cta:"Message the driver",note:"Demo images: MAXI CAB VIP photos will replace them.",hello:"Hello MAXI CAB VIP, I'd like a quote / a booking: ",free:"Hello MAXI CAB VIP, I have a question."},
-  es:{title:"Bienvenido a bordo",sub:"Elija su trayecto y reciba su presupuesto por WhatsApp.",c1:"Mercedes V-Class • 7 plazas",c2:"Presupuesto gratis",c3:"24 h • 7 días",c4:"Ilimitado a bordo",c5:"220 V",c6:"Silla de bebé y elevador",cta:"Escribir al chófer",note:"Imágenes de demostración: las fotos de MAXI CAB VIP las sustituirán.",hello:"Hola MAXI CAB VIP, quisiera un presupuesto / una reserva: ",free:"Hola MAXI CAB VIP, tengo una pregunta."}
+  fr:{title:"Bienvenue à bord",sub:"Choisissez votre trajet, recevez votre devis sur WhatsApp.",c1:"Mercedes Classe V • 7 places",c2:"Devis gratuit",c3:"24h/24 • 7j/7",c4:"Wi-Fi illimité",c5:"220 V",c6:"Siège bébé & rehausseur",cta:"Écrire au chauffeur",note:"Images de démonstration : les photos MAXI CAB VIP viendront à leur place.",hello:"Bonjour MAXI CAB VIP, je souhaite un devis ou une réservation : ",free:"Bonjour MAXI CAB VIP, j'ai une question."},
+  en:{title:"Welcome aboard",sub:"Choose your ride and get your quote on WhatsApp.",c1:"Mercedes V-Class • 7 seats",c2:"Free quote",c3:"24/7",c4:"Unlimited Wi-Fi",c5:"220 V",c6:"Baby seat & booster",cta:"Message the driver",note:"Demo images: MAXI CAB VIP photos will replace them.",hello:"Hello MAXI CAB VIP, I would like a quote or to make a booking: ",free:"Hello MAXI CAB VIP, I have a question."},
+  es:{title:"Bienvenido a bordo",sub:"Elija su trayecto y reciba su presupuesto por WhatsApp.",c1:"Mercedes Clase V • 7 plazas",c2:"Presupuesto gratuito",c3:"24 h, 7 días",c4:"Wi-Fi ilimitado",c5:"220 V",c6:"Silla de bebé y alzador",cta:"Escribir al chófer",note:"Imágenes de demostración: las fotos de MAXI CAB VIP las sustituirán.",hello:"Hola, MAXI CAB VIP. Quisiera un presupuesto o hacer una reserva: ",free:"Hola, MAXI CAB VIP. Tengo una pregunta."}
 };
 
 
@@ -202,14 +202,14 @@ const I = {
 };
 
 const S = [
-  {img:"aeroports",fr:["Roissy CDG & Orly","Charles de Gaulle (CDG) et Orly (ORY). Suivi du vol, accueil après la douane avec pancarte à votre nom."],en:["Roissy CDG & Orly","Charles de Gaulle (CDG) and Orly (ORY). Flight tracking, met after customs with your name sign."],es:["Roissy CDG y Orly","Charles de Gaulle (CDG) y Orly (ORY). Seguimiento del vuelo, recibimiento tras la aduana con su nombre."]},
-  {img:"bourget",fr:["Le Bourget & Beauvais","Le Bourget (LBG), jets privés : accueil au terminal d'aviation d'affaires. Beauvais (BVA), vols low cost."],en:["Le Bourget & Beauvais","Le Bourget (LBG), private jets: pick-up at the business aviation terminal. Beauvais (BVA), low-cost flights."],es:["Le Bourget y Beauvais","Le Bourget (LBG), jets privados: recogida en la terminal de aviación de negocios. Beauvais (BVA), vuelos low cost."]},
-  {img:"gares",fr:["Gares","Toutes les gares d'Île-de-France. Accueil à l'arrivée, aide aux bagages."],en:["Train stations","Every Paris-area station. Pick-up on arrival, luggage help."],es:["Estaciones","Todas las estaciones de París. Recogida a la llegada, ayuda con el equipaje."]},
-  {img:"city",fr:["City Tour Paris","Tour Eiffel, Sacré-Cœur, Moulin Rouge, à votre rythme."],en:["Paris City Tour","Eiffel Tower, Sacré-Cœur, Moulin Rouge, at your pace."],es:["City Tour París","Torre Eiffel, Sacré-Cœur, Moulin Rouge, a su ritmo."]},
-  {img:"dispo",fr:["Mise à disposition","Chauffeur à l'heure : Galeries Lafayette, La Vallée Village, rendez-vous."],en:["Hourly & shopping","Chauffeur by the hour: Galeries Lafayette, La Vallée Village, meetings."],es:["Por horas y compras","Chófer por horas: Galeries Lafayette, La Vallée Village, citas."]},
-  {img:"parcs",fr:["Parcs d'attractions","Disneyland Paris, Parc Astérix. Siège bébé sur demande."],en:["Theme parks","Disneyland Paris, Parc Astérix. Baby seat on request."],es:["Parques temáticos","Disneyland Paris, Parc Astérix. Silla de bebé bajo petición."]},
-  {img:"route",fr:["Longue distance & Europe","Partout en France et en Europe, en tout confort."],en:["Long distance & Europe","Anywhere in France and Europe, in full comfort."],es:["Larga distancia y Europa","A toda Francia y Europa, con total comodidad."]},
-  {img:"mesure",fr:["Sur mesure","Mariage, événement, entreprise : dites-nous ce qu'il vous faut."],en:["Custom request","Weddings, events, corporate: tell us what you need."],es:["A medida","Bodas, eventos, empresas: díganos lo que necesita."]}
+  {img:"aeroports",fr:["Roissy CDG & Orly","Charles de Gaulle (CDG) et Orly (ORY). Suivi du vol en temps réel, accueil après la douane avec une pancarte à votre nom."],en:["Roissy CDG & Orly","Charles de Gaulle (CDG) and Orly (ORY). Live flight tracking, meet and greet after customs with a name sign."],es:["Roissy CDG y Orly","Charles de Gaulle (CDG) y Orly (ORY). Seguimiento del vuelo en tiempo real y recibimiento tras la aduana con un cartel con su nombre."]},
+  {img:"bourget",fr:["Le Bourget & Beauvais","Le Bourget (LBG), jets privés : prise en charge au terminal d'aviation d'affaires. Beauvais (BVA), vols à bas prix."],en:["Le Bourget & Beauvais","Le Bourget (LBG) for private jets: pick-up at the private aviation terminal. Beauvais (BVA) for low-cost flights."],es:["Le Bourget y Beauvais","Le Bourget (LBG), jets privados: recogida en la terminal de aviación privada. Beauvais (BVA), vuelos de bajo coste."]},
+  {img:"gares",fr:["Gares","Toutes les gares de Paris et d'Île-de-France. Accueil à votre arrivée, aide pour vos bagages."],en:["Train stations","Every station in Paris and the Île-de-France region. Pick-up on arrival and help with your luggage."],es:["Estaciones","Todas las estaciones de París y de la región de Île-de-France. Recogida a su llegada y ayuda con el equipaje."]},
+  {img:"city",fr:["City Tour Paris","Tour Eiffel, Sacré-Cœur, Moulin Rouge… à votre rythme."],en:["Paris City Tour","Eiffel Tower, Sacré-Cœur, Moulin Rouge… at your own pace."],es:["Tour por París","Torre Eiffel, Sacré-Cœur, Moulin Rouge… a su ritmo."]},
+  {img:"dispo",fr:["Mise à disposition","Votre chauffeur à l'heure : Galeries Lafayette, La Vallée Village, rendez-vous d'affaires."],en:["Hourly chauffeur service","Your chauffeur by the hour: Galeries Lafayette, La Vallée Village, business meetings."],es:["Chófer por horas","Su chófer por horas: Galeries Lafayette, La Vallée Village, reuniones."]},
+  {img:"parcs",fr:["Parcs d'attractions","Disneyland Paris, Parc Astérix. Siège bébé sur demande."],en:["Theme parks","Disneyland Paris, Parc Astérix. Baby seat on request."],es:["Parques temáticos","Disneyland Paris, Parc Astérix. Silla de bebé disponible bajo petición."]},
+  {img:"route",fr:["Longue distance & Europe","Partout en France et en Europe, en tout confort."],en:["Long distance & Europe","Anywhere in France and Europe, in full comfort."],es:["Larga distancia y Europa","A cualquier punto de Francia y Europa, con total comodidad."]},
+  {img:"mesure",fr:["Sur mesure","Mariage, événement, entreprise : dites-nous ce qu'il vous faut."],en:["Bespoke service","Weddings, events, corporate travel: tell us what you need."],es:["A medida","Bodas, eventos, empresas: díganos qué necesita."]}
 ];
 
 const grid = document.getElementById("grid");
@@ -234,20 +234,20 @@ function render(l){
 let cur = "fr";
 const sheet = document.getElementById("sheet");
 const Q = {fr:"Devis / Réserver",en:"Quote / Book",es:"Presupuesto / Reservar"};
-const WQ = {fr:"Quand souhaitez-vous partir ?",en:"When would you like to leave?",es:"¿Cuándo desea salir?"};
+const WQ = {fr:"Quand souhaitez-vous partir ?",en:"When would you like to be picked up?",es:"¿Cuándo desea que le recojamos?"};
 const W = {
-  fr:[["Immédiat","30 minutes maximum"],["À l'avance","date et heure"]],
-  en:[["Now","30 minutes max"],["In advance","date and time"]],
-  es:[["Inmediato","30 minutos máximo"],["Con antelación","fecha y hora"]]};
+  fr:[["Immédiat","30 minutes maximum"],["À l'avance","choisissez la date et l'heure"]],
+  en:[["Now","within 30 minutes"],["Book ahead","choose date and time"]],
+  es:[["Ahora","en 30 minutos como máximo"],["Con antelación","elija fecha y hora"]]};
 const ASK = {
   fr:["📍 Écrivez l'adresse exacte de prise en charge (numéro, rue, ville), plus précise que la géolocalisation, puis votre destination :","📍 Adresse de prise en charge, destination, date et heure souhaitées :"],
-  en:["📍 Please type the exact pick-up address (number, street, city), more accurate than GPS location, then your destination:","📍 Pick-up address, destination, preferred date and time:"],
-  es:["📍 Escriba la dirección exacta de recogida (número, calle, ciudad), más precisa que la geolocalización, y luego su destino:","📍 Dirección de recogida, destino, fecha y hora deseadas:"]};
+  en:["📍 Please type the exact pick-up address (street number, street, city), which is more accurate than your GPS location, followed by your destination:","📍 Pick-up address, destination, and your preferred date and time:"],
+  es:["📍 Escriba la dirección exacta de recogida (calle, número y ciudad), que es más precisa que la geolocalización, y después su destino:","📍 Dirección de recogida, destino, y fecha y hora deseadas:"]};
 let curN = 0, curW = 0;
 function msg(){
   const s = S[curN], w = W[cur][curW];
-  const lab = {fr:"Départ",en:"Departure",es:"Salida"}[cur];
-  return T[cur].hello + s[cur][0] + "\n" + lab + " : " + w[0] + (w[1] ? " (" + w[1] + ")" : "") + "\n" + ASK[cur][curW === 1 ? 1 : 0];
+  const lab = {fr:"Départ",en:"Pick-up",es:"Recogida"}[cur];
+  return T[cur].hello + s[cur][0] + "\n" + lab + (cur === "fr" ? " : " : ": ") + w[0] + (w[1] ? " (" + w[1] + ")" : "") + "\n" + ASK[cur][curW === 1 ? 1 : 0];
 }
 function drawPills(){
   document.getElementById("wq").textContent = WQ[cur];
