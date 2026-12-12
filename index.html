@@ -108,6 +108,7 @@ section{padding:72px 0}
 .lang{font:500 13px Jost,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;min-width:40px;height:34px;padding:0 10px;cursor:pointer}
 .lang[aria-pressed=true]{color:#0b0b0c;background:var(--gold);border-color:var(--gold)}
 .bar .btn{height:40px;padding:0 16px;font-size:14px;display:none}
+@media(max-width:599px){html{scroll-padding-top:118px}.bar .wrap{flex-wrap:wrap;height:auto;padding-top:9px;padding-bottom:9px;row-gap:8px}.langs{width:100%;margin-left:0;justify-content:center;gap:6px}.lang{flex:1;max-width:120px}}
 @media(min-width:900px){.nav{display:flex}.langs{margin-left:10px}.bar .btn{display:inline-flex}}
 
 /* Héros */
@@ -242,7 +243,7 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
       <a href="#services" data-t="n1">Services</a><a href="#vehicule" data-t="n2">Véhicule</a><a href="#avis" data-t="n6">Avis</a><a href="#etapes" data-t="n3">Réservation</a><a href="#faq" data-t="n4">Questions</a><a href="#contact" data-t="n5">Contact</a>
     </nav>
     <div class="langs notranslate" translate="no" role="group" aria-label="Langue / Language / Idioma">
-      <button class="lang" data-l="fr" title="Français" lang="fr">FR</button><button class="lang" data-l="en" title="English" lang="en">EN</button><button class="lang" data-l="es" title="Español" lang="es">ES</button>
+      <button class="lang" data-l="fr" lang="fr">Français</button><button class="lang" data-l="en" lang="en">English</button><button class="lang" data-l="es" lang="es">Español</button>
     </div>
     <a class="btn gold" href="#devis" data-t="book">Réserver</a>
   </div>
