@@ -77,7 +77,7 @@ a{color:inherit;text-decoration:none}
   document.getElementById("boardsub").textContent=sub[l]||sub.en;document.getElementById("tap").textContent="▲  "+(tap[l]||tap.en);
   var intro=document.getElementById("intro"), seen=false;
   try{seen=sessionStorage.getItem("mcv-intro")==="1";sessionStorage.setItem("mcv-intro","1");}catch(e){}
-  if(seen||location.hash||/[?&](q|lang)=/.test(location.search)){intro.remove();return;}
+  if(seen||location.hash||/[?&](q|lang|s)=/.test(location.search)){intro.remove();return;}
   document.body.style.overflow="hidden";
   var gone=false;
   function enter(){
@@ -143,6 +143,7 @@ section{padding:72px 0}
 .f input,.f select{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:#0e0d0f;color:var(--ink);font:16px Jost,sans-serif;padding:0 14px}
 .f input:focus,.f select:focus{border-color:var(--gold);outline:none}
 .f input.err{border-color:#e07b6a}
+.chips[hidden]{display:none}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{border:1px solid var(--line);background:#0e0d0f;color:var(--ink);border-radius:999px;padding:7px 13px;font:500 13px Jost,sans-serif;cursor:pointer}.chip[aria-pressed=true]{border-color:var(--gold);background:rgba(214,180,106,.12);color:var(--gold2)}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .seg button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:#0e0d0f;color:var(--ink);font:500 14px/1.2 Jost,sans-serif;cursor:pointer;padding:6px 8px}
 .seg button small{display:block;font-weight:400;font-size:12px;opacity:.75}
@@ -278,11 +279,12 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
       <div class="f s4 me" id="me" hidden><p><b id="meh"></b> <span data-t="mes">Vos informations sont déjà remplies : il ne reste qu'à réserver.</span></p><div class="mea"><button type="button" class="btn gold sm" id="again" data-t="again">Refaire mon dernier trajet</button><button type="button" class="btn line sm" id="back" data-t="back">Trajet retour</button><button type="button" class="lnk" id="forget" data-t="forget">Effacer mes informations</button></div></div>
       <div class="f s2"><label for="fs" data-t="ls">Service</label><select id="fs"></select></div>
       <div class="f s2"><span class="lb" data-t="lw">Quand ?</span><div class="seg" id="seg"></div></div>
+      <div class="f s4" id="kdw" hidden><span class="lb" data-t="lkd">Votre demande</span><div class="chips" id="kd"></div></div>
       <div class="f s4" id="sdw" hidden><span class="lb" data-t="lsd">Sens</span><div class="seg" id="sd"></div></div>
       <div class="f s2" id="lm" hidden><label for="fm" id="lml">Terminal</label><select id="fm"></select><p class="mp" id="mp"></p></div>
       <div class="f s2" id="fvw" hidden><label for="fv" id="fvl">Numéro de vol</label><input id="fv" autocapitalize="characters" placeholder="AF 1234"><p class="hint" id="fvh"></p></div>
       <div class="f s2" id="ffw"><label for="ff" data-t="lf">Adresse de prise en charge</label><input id="ff" autocomplete="street-address" data-p="pf" list="adr"><button type="button" class="lnk" id="ffb" hidden></button></div>
-      <div class="f s2" id="ftw"><label for="ft" id="ftl">Destination</label><input id="ft" data-p="pt" list="adr"><datalist id="adr"></datalist></div>
+      <div class="f s2" id="ftw"><label for="ft" id="ftl">Destination</label><input id="ft" data-p="pt" list="adr"><datalist id="adr"></datalist><div class="chips" id="ftc" hidden></div></div>
       <div class="f h later" id="ld"><label for="fd" data-t="ld">Date</label><input id="fd" type="date"></div>
       <div class="f h later" id="lh"><label for="fh" data-t="lh">Heure</label><input id="fh" type="time"></div>
       <div class="f h"><label for="fp" data-t="lp">Passagers</label><select id="fp"></select></div>
@@ -290,7 +292,7 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
       <div class="f s2"><label for="fn" data-t="ln">Votre nom</label><input id="fn" autocomplete="name"></div>
       <div class="f s2"><label class="chk"><input type="checkbox" id="fc"><span data-t="lc">Siège bébé ou rehausseur</span></label></div>
       <div class="f s4"><label class="chk"><input type="checkbox" id="fr" checked><span data-t="lr">Se souvenir de mes informations sur cet appareil pour réserver plus vite</span></label></div>
-      <div class="f s4 sub"><button class="btn wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span data-t="send">Envoyer sur WhatsApp</span></button><small data-t="fs2">Gratuit et sans engagement. Paiement par lien sécurisé, carte bancaire ou espèces.</small></div>
+      <div class="f s4 sub"><button class="btn wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span data-t="send">Recevoir mon devis gratuit</span></button><small data-t="fs2">Gratuit et sans engagement. Paiement par lien sécurisé, carte bancaire ou espèces.</small></div>
     </div>
   </form>
 </div>
@@ -406,8 +408,8 @@ const T = {
 fr:{n1:"Services",n2:"Véhicule",n3:"Réservation",n4:"Questions",n5:"Contact",n6:"Avis",book:"Réserver",t0:"★ 4,99/5 · 101 avis clients",ae:"Avis clients",ah:"Nos clients en parlent mieux que nous",as1:"101 notes de clients sur les 12 derniers mois",as2:"25 notes sur 26 à 5 étoiles",as3:"ces 90 derniers jours",an:"Notes et commentaires laissés par des clients à la fin de leur course avec notre chauffeur, sur l'application d'une centrale de réservation de taxis parisiens. Statistiques au 11 décembre 2026. Commentaires reproduits tels qu'ils ont été écrits, dans leur langue d'origine.",
 eye:"Taxi VIP · Paris & Île-de-France",h1:"Votre chauffeur privé à Paris",hp:"Mercedes Classe V 7 places pour vos transferts aéroports et gares, vos visites et vos longues distances. Devis gratuit sur WhatsApp, 24h/24.",
 b0:"Réserver en ligne",b1:"Demander un devis",b2:"Nos services",t1:"Taxi officiel · voies dédiées",t2:"Suivi des vols en temps réel",t3:"Disponible 24h/24, 7j/7",t5:"Paiement sécurisé · carte · espèces",t4:"Français · English · Español",
-fh:"Demande de devis",fl:"Remplissez en 30 secondes : votre demande part sur WhatsApp et vous recevez le prix avant le départ.",ls:"Service",lw:"Quand ?",lf:"Adresse de prise en charge",lt:"Destination",ld:"Date",lh:"Heure",lp:"Passagers",lb:"Bagages",ln:"Votre nom",lc:"Siège bébé ou rehausseur",send:"Envoyer sur WhatsApp",lr:"Se souvenir de mes informations sur cet appareil pour réserver plus vite",mes:"Vos informations sont déjà remplies : il ne reste qu'à réserver.",hi:"Bon retour",again:"Refaire mon dernier trajet",back:"Trajet retour",forget:"Effacer mes informations",fs2:"Gratuit et sans engagement. Paiement par lien sécurisé, carte bancaire ou espèces.",
-pf:"Ex. : 12 rue de la Paix, 75002 Paris",pt:"Ex. : votre hôtel ou une adresse",opt:"Facultatif",lsd:"Sens",ltA:"Adresse de destination",flA:"Numéro de vol",flR:"Numéro de train",flh:"Important : il nous permet de suivre votre {x} en temps réel et de préparer un accueil parfait, même en cas de retard.",flx:["vol","train"],
+fh:"Demande de devis",fl:"Remplissez en 30 secondes : votre demande part sur WhatsApp et vous recevez le prix avant le départ.",ls:"Service",lw:"Quand ?",lf:"Adresse de prise en charge",lt:"Destination",ld:"Date",lh:"Heure",lp:"Passagers",lb:"Bagages",ln:"Votre nom",lc:"Siège bébé ou rehausseur",send:"Recevoir mon devis gratuit",lr:"Se souvenir de mes informations sur cet appareil pour réserver plus vite",mes:"Vos informations sont déjà remplies : il ne reste qu'à réserver.",hi:"Bon retour",again:"Refaire mon dernier trajet",back:"Trajet retour",forget:"Effacer mes informations",fs2:"Gratuit et sans engagement. Paiement par lien sécurisé, carte bancaire ou espèces.",
+pf:"Ex. : 12 rue de la Paix, 75002 Paris",pt:"Ex. : votre hôtel ou une adresse",opt:"Facultatif",lkd:"Votre demande",kdk:"Demande",lsd:"Sens",ltA:"Adresse de destination",flA:"Numéro de vol",flR:"Numéro de train",flh:"Important : il nous permet de suivre votre {x} en temps réel et de préparer un accueil parfait, même en cas de retard.",flx:["vol","train"],
 se:"Nos services",sh:"Où que vous alliez, en première classe",sl:"De l'aéroport à l'hôtel, de la gare au rendez-vous d'affaires : un seul interlocuteur, un seul véhicule haut de gamme.",more:"Réserver ce trajet",
 we:"Nos engagements",wh:"Le service d'un grand hôtel, sur la route",ve:"Le véhicule",vl:"Une Mercedes Classe V Exclusive, spacieuse et silencieuse, pensé pour les familles, les groupes et les voyageurs d'affaires.",
 ee:"Réservation",eh:"Simple comme un message",qe:"Questions fréquentes",qh:"Tout ce qu'il faut savoir",
@@ -418,8 +420,8 @@ own:"✎ Autre lieu : j'écris mon adresse de prise en charge",ownB:"← Choisir
 en:{n1:"Services",n2:"Vehicle",n3:"Booking",n4:"FAQ",n5:"Contact",n6:"Reviews",book:"Book",t0:"★ 4.99/5 · 101 customer reviews",ae:"Customer reviews",ah:"Our customers say it better than we do",as1:"101 customer ratings over the last 12 months",as2:"25 out of 26 ratings at 5 stars",as3:"in the last 90 days",an:"Ratings and comments left by customers at the end of their ride with our chauffeur, on the app of a Paris taxi booking company. Figures as of 11 December 2026. Comments are shown exactly as written, in their original language.",
 eye:"VIP taxi · Paris & Île-de-France",h1:"Your private chauffeur in Paris",hp:"A 7-seat Mercedes V-Class for airport and station transfers, sightseeing and long-distance trips. Free quote on WhatsApp, 24/7.",
 b0:"Book online",b1:"Get a quote",b2:"Our services",t1:"Official taxi · dedicated lanes",t2:"Real-time flight tracking",t3:"Available 24/7",t5:"Secure payment · card · cash",t4:"Français · English · Español",
-fh:"Request a quote",fl:"It takes 30 seconds: your request is sent via WhatsApp and you get the price before your ride.",ls:"Service",lw:"When?",lf:"Pick-up address",lt:"Destination",ld:"Date",lh:"Time",lp:"Passengers",lb:"Luggage",ln:"Your name",lc:"Baby seat or booster",send:"Send via WhatsApp",lr:"Remember my details on this device for faster booking",mes:"Your details are already filled in, so all that is left is to book.",hi:"Welcome back",again:"Book my last ride again",back:"Return trip",forget:"Clear my details",fs2:"Free, no obligation. Pay by secure link, card or cash.",
-pf:"E.g. 12 rue de la Paix, 75002 Paris",pt:"E.g. your hotel or an address",opt:"Optional",lsd:"Direction",ltA:"Destination address",flA:"Flight number",flR:"Train number",flh:"Important: it lets us track your {x} in real time and prepare a perfect welcome, even if you are delayed.",flx:["flight","train"],
+fh:"Request a quote",fl:"It takes 30 seconds: your request is sent via WhatsApp and you get the price before your ride.",ls:"Service",lw:"When?",lf:"Pick-up address",lt:"Destination",ld:"Date",lh:"Time",lp:"Passengers",lb:"Luggage",ln:"Your name",lc:"Baby seat or booster",send:"Get my free quote",lr:"Remember my details on this device for faster booking",mes:"Your details are already filled in, so all that is left is to book.",hi:"Welcome back",again:"Book my last ride again",back:"Return trip",forget:"Clear my details",fs2:"Free, no obligation. Pay by secure link, card or cash.",
+pf:"E.g. 12 rue de la Paix, 75002 Paris",pt:"E.g. your hotel or an address",opt:"Optional",lkd:"Your request",kdk:"Request",lsd:"Direction",ltA:"Destination address",flA:"Flight number",flR:"Train number",flh:"Important: it lets us track your {x} in real time and prepare a perfect welcome, even if you are delayed.",flx:["flight","train"],
 se:"Our services",sh:"Wherever you're going, travel first class",sl:"From the airport to your hotel, from the station to your business meeting: one contact, one premium vehicle.",more:"Book this ride",
 we:"Our promise",wh:"Five-star hotel service, on the road",ve:"The vehicle",vl:"A spacious and quiet Mercedes V-Class Exclusive, designed for families, groups and business travellers.",
 ee:"Booking",eh:"As easy as sending a message",qe:"FAQ",qh:"Everything you need to know",
@@ -430,8 +432,8 @@ own:"✎ Somewhere else: I'll type my pick-up address",ownB:"← Choose a termin
 es:{n1:"Servicios",n2:"Vehículo",n3:"Reserva",n4:"Preguntas",n5:"Contacto",n6:"Opiniones",book:"Reservar",t0:"★ 4,99/5 · 101 opiniones de clientes",ae:"Opiniones de clientes",ah:"Nuestros clientes lo dicen mejor que nosotros",as1:"101 valoraciones de clientes en los últimos 12 meses",as2:"25 de 26 valoraciones con 5 estrellas",as3:"en los últimos 90 días",an:"Valoraciones y comentarios dejados por clientes al final de su trayecto con nuestro chófer, en la aplicación de una central de reservas de taxis de París. Cifras a 11 de diciembre de 2026. Comentarios reproducidos tal como se escribieron, en su idioma original.",
 eye:"Taxi VIP · París e Île-de-France",h1:"Su chófer privado en París",hp:"Mercedes Clase V de 7 plazas para traslados a aeropuertos y estaciones, visitas turísticas y viajes de larga distancia. Presupuesto gratuito por WhatsApp, 24 h.",
 b0:"Reservar en línea",b1:"Pedir presupuesto",b2:"Nuestros servicios",t1:"Taxi oficial · carriles dedicados",t2:"Seguimiento de vuelos en tiempo real",t3:"Disponible 24 h, 7 días",t5:"Pago seguro · tarjeta · efectivo",t4:"Français · English · Español",
-fh:"Solicite su presupuesto",fl:"Solo 30 segundos: su solicitud se envía por WhatsApp y recibe el precio antes del trayecto.",ls:"Servicio",lw:"¿Cuándo?",lf:"Dirección de recogida",lt:"Destino",ld:"Fecha",lh:"Hora",lp:"Pasajeros",lb:"Maletas",ln:"Su nombre",lc:"Silla de bebé o alzador",send:"Enviar por WhatsApp",lr:"Recordar mis datos en este dispositivo para reservar más rápido",mes:"Sus datos ya están rellenados: solo le queda reservar.",hi:"Bienvenido de nuevo",again:"Repetir mi último trayecto",back:"Trayecto de vuelta",forget:"Borrar mis datos",fs2:"Gratis y sin compromiso. Pago mediante enlace seguro, tarjeta o efectivo.",
-pf:"Ej.: 12 rue de la Paix, 75002 París",pt:"Ej.: su hotel o una dirección",opt:"Opcional",lsd:"Sentido",ltA:"Dirección de destino",flA:"Número de vuelo",flR:"Número de tren",flh:"Importante: nos permite seguir su {x} en tiempo real y preparar una recogida perfecta, incluso si hay retraso.",flx:["vuelo","tren"],
+fh:"Solicite su presupuesto",fl:"Solo 30 segundos: su solicitud se envía por WhatsApp y recibe el precio antes del trayecto.",ls:"Servicio",lw:"¿Cuándo?",lf:"Dirección de recogida",lt:"Destino",ld:"Fecha",lh:"Hora",lp:"Pasajeros",lb:"Maletas",ln:"Su nombre",lc:"Silla de bebé o alzador",send:"Recibir mi presupuesto gratis",lr:"Recordar mis datos en este dispositivo para reservar más rápido",mes:"Sus datos ya están rellenados: solo le queda reservar.",hi:"Bienvenido de nuevo",again:"Repetir mi último trayecto",back:"Trayecto de vuelta",forget:"Borrar mis datos",fs2:"Gratis y sin compromiso. Pago mediante enlace seguro, tarjeta o efectivo.",
+pf:"Ej.: 12 rue de la Paix, 75002 París",pt:"Ej.: su hotel o una dirección",opt:"Opcional",lkd:"Su solicitud",kdk:"Solicitud",lsd:"Sentido",ltA:"Dirección de destino",flA:"Número de vuelo",flR:"Número de tren",flh:"Importante: nos permite seguir su {x} en tiempo real y preparar una recogida perfecta, incluso si hay retraso.",flx:["vuelo","tren"],
 se:"Nuestros servicios",sh:"Vaya donde vaya, viaje en primera",sl:"Del aeropuerto al hotel, de la estación a su reunión de negocios: un solo interlocutor y un vehículo de alta gama.",more:"Reservar este trayecto",
 we:"Nuestro compromiso",wh:"El servicio de un gran hotel, en carretera",ve:"El vehículo",vl:"Un Mercedes Clase V Exclusive, amplio y silencioso, pensado para familias, grupos y viajeros de negocios.",
 ee:"Reserva",eh:"Tan fácil como enviar un mensaje",qe:"Preguntas frecuentes",qh:"Todo lo que necesita saber",
@@ -442,15 +444,16 @@ own:"✎ Otro lugar: escribo mi dirección de recogida",ownB:"← Elegir una ter
 };
 
 const S = [
- {img:"aeroports",fr:["Roissy CDG & Orly","Charles de Gaulle (CDG) et Orly (ORY). Sur réservation, accueil personnalisé juste après la douane, avec une pancarte à votre nom. Suivi du vol en temps réel."],en:["Roissy CDG & Orly","Charles de Gaulle (CDG) and Orly (ORY). When you book ahead, a personal meet-and-greet right after customs, with a sign bearing your name. Real-time flight tracking."],es:["Roissy CDG y Orly","Charles de Gaulle (CDG) y Orly (ORY). Con reserva previa, recibimiento personalizado justo después de la aduana, con un cartel con su nombre. Seguimiento del vuelo en tiempo real."]},
- {img:"bourget",fr:["Le Bourget & Beauvais","Aéroport du Bourget (LBG) • Aéroport de Beauvais (BVA)."],en:["Le Bourget & Beauvais","Le Bourget Airport (LBG) • Beauvais Airport (BVA)."],es:["Le Bourget y Beauvais","Aeropuerto de Le Bourget (LBG) • Aeropuerto de Beauvais (BVA)."]},
+ {img:"aeroports",fr:["Aéroports","Roissy-Charles de Gaulle, Orly, Le Bourget et Beauvais. Sur réservation, accueil personnalisé juste après la douane, avec une pancarte à votre nom. Suivi du vol en temps réel."],en:["Airports","Roissy-Charles de Gaulle, Orly, Le Bourget and Beauvais. When you book ahead, a personal meet-and-greet right after customs, with a sign bearing your name. Real-time flight tracking."],es:["Aeropuertos","Roissy-Charles de Gaulle, Orly, Le Bourget y Beauvais. Con reserva previa, recibimiento personalizado justo después de la aduana, con un cartel con su nombre. Seguimiento del vuelo en tiempo real."]},
  {img:"gares",fr:["Gares","Toutes les gares de Paris et d'Île-de-France. Sur réservation, accueil en tête de train avec une pancarte à votre nom (train suivi en temps réel), aide pour vos bagages."],en:["Train stations","Every station in Paris and the Île-de-France region. When you book ahead, we meet you at the front of the train with a sign bearing your name (your train is tracked in real time) and help with your luggage."],es:["Estaciones","Todas las estaciones de París e Île-de-France. Con reserva previa, le recibimos en la cabeza del tren con un cartel con su nombre (seguimos su tren en tiempo real) y le ayudamos con el equipaje."]},
- {img:"city",fr:["City Tour Paris","Tour Eiffel, Sacré-Cœur, Moulin Rouge… Paris à votre rythme."],en:["Paris City Tour","Eiffel Tower, Sacré-Cœur, Moulin Rouge… Paris at your own pace."],es:["Tour por París","Torre Eiffel, Sacré-Cœur, Moulin Rouge… París a su ritmo."]},
- {img:"dispo",fr:["Mise à disposition","Votre chauffeur à l'heure : Galeries Lafayette, La Vallée Village, rendez-vous d'affaires."],en:["Hourly chauffeur service","Your chauffeur by the hour: Galeries Lafayette, La Vallée Village, business meetings."],es:["Chófer por horas","Su chófer por horas: Galeries Lafayette, La Vallée Village, reuniones de negocios."]},
- {img:"parcs",fr:["Parcs d'attractions","Disneyland Paris, Parc Astérix. Siège bébé sur demande."],en:["Theme parks","Disneyland Paris, Parc Astérix. Baby seat on request."],es:["Parques temáticos","Disneyland Paris, Parc Astérix. Silla de bebé bajo petición."]},
- {img:"route",fr:["Longue distance & Europe","Partout en France et en Europe, dans le plus grand confort."],en:["Long distance & Europe","Anywhere in France and Europe, in complete comfort."],es:["Larga distancia y Europa","A cualquier punto de Francia y Europa, con la máxima comodidad."]},
- {img:"mesure",fr:["Sur mesure","Mariage, événement, entreprise : dites-nous ce qu'il vous faut."],en:["Bespoke service","Weddings, events, corporate travel: tell us what you need."],es:["A medida","Bodas, eventos, empresas: cuéntenos lo que necesita."]}
+ {img:"parcs",fr:["Parcs d'attractions & shopping","Disneyland Paris, Parc Astérix, La Vallée Village, Galeries Lafayette. Siège bébé et rehausseur sur demande."],en:["Theme parks & shopping","Disneyland Paris, Parc Astérix, La Vallée Village, Galeries Lafayette. Baby seat and booster on request."],es:["Parques temáticos y compras","Disneyland Paris, Parc Astérix, La Vallée Village, Galeries Lafayette. Silla de bebé y alzador bajo petición."]},
+ {img:"dispo",fr:["Mise à disposition","Votre chauffeur et votre Mercedes Classe V à l'heure, 2 heures minimum : rendez-vous d'affaires, salons, shopping, soirées."],en:["Hourly chauffeur service","Your chauffeur and Mercedes V-Class by the hour, 2 hours minimum: business meetings, trade fairs, shopping, evenings out."],es:["Chófer por horas","Su chófer y su Mercedes Clase V por horas, mínimo 2 horas: reuniones de negocios, ferias, compras, salidas nocturnas."]},
+ {img:"mesure",fr:["Sur mesure","City Tour de Paris, longue distance en France et en Europe, salons professionnels, mariages et événements : dites-nous ce qu'il vous faut."],en:["Bespoke service","Paris City Tour, long distance across France and Europe, trade fairs, weddings and events: tell us what you need."],es:["A medida","Tour por París, larga distancia por Francia y Europa, ferias profesionales, bodas y eventos: cuéntenos lo que necesita."]}
 ];
+const KD={fr:["City Tour Paris","Longue distance","Europe","Salon professionnel","Mariage / événement","Autre demande"],en:["Paris City Tour","Long distance","Europe","Trade fair","Wedding / event","Other request"],es:["Tour por París","Larga distancia","Europa","Feria profesional","Boda / evento","Otra solicitud"]};
+const DCH=["Disneyland Paris","Parc Astérix","La Vallée Village","Galeries Lafayette"];
+let curK=-1;
+const SV=p=>p.s===2?1:0;
 
 const IC = {
  taxi:'<path d="M6 10l2-5h8l2 5"/><rect x="4" y="10" width="16" height="7" rx="2"/><path d="M7 17v2M17 17v2M9 3h6"/>',
@@ -505,7 +508,6 @@ const PTS=[
  {s:0,n:P24("Roissy CDG – Terminal 3","Roissy CDG – Terminal 3","Roissy CDG – Terminal 3"),m:OTHER},
  {s:0,n:P24("Orly 1, 2 ou 3","Orly 1, 2 or 3","Orly 1, 2 o 3"),m:P24("Porte 10A ou 15A selon votre vol : votre chauffeur vous la confirme","Door 10A or 15A depending on your flight: your chauffeur will confirm which","Puerta 10A o 15A según su vuelo: su chófer se la confirmará")},
  {s:0,n:P24("Orly 4","Orly 4","Orly 4"),m:P24("Porte 48A","Door 48A","Puerta 48A")},
- {s:0,n:P24("Autre / je ne sais pas","Other / not sure","Otro / no lo sé"),m:OTHER},
  {s:2,n:P24("Gare de Lyon","Gare de Lyon","Gare de Lyon"),m:P24("Devant l'hôtel Mercure, côté tour de l'Horloge : point de rencontre des taxis réservés","Outside the Mercure hotel, by the Clock Tower: the meeting point for pre-booked taxis","Delante del hotel Mercure, junto a la torre del Reloj: punto de encuentro de los taxis reservados")},
  {s:2,n:P24("Gare du Nord","Gare du Nord","Gare du Nord"),m:P24("Accueil en tête de train, puis ascenseur jusqu'au parking, niveau -2","We meet you at the front of the train, then take the lift down to the car park on level -2","Le recibimos en la cabeza del tren y bajamos en ascensor al aparcamiento, nivel -2")},
  {s:2,n:P24("Gare de l'Est","Gare de l'Est","Gare de l'Est"),m:OTHER},
@@ -515,21 +517,23 @@ const PTS=[
  {s:2,n:P24("Gare de Bercy","Gare de Bercy","Gare de Bercy"),m:OTHER},
  {s:2,n:P24("Autre gare","Other station","Otra estación"),m:OTHER},
  {s:1,n:P24("Aéroport du Bourget","Le Bourget Airport","Aeropuerto de Le Bourget"),m:P24("Terminal d'aviation d'affaires : votre chauffeur vous confirme le point exact sur WhatsApp","Business aviation terminal: your chauffeur will confirm the exact spot on WhatsApp","Terminal de aviación de negocios: su chófer le confirmará el punto exacto por WhatsApp")},
- {s:1,n:P24("Aéroport de Beauvais","Beauvais Airport","Aeropuerto de Beauvais"),m:OTHER}
+ {s:1,n:P24("Aéroport de Beauvais","Beauvais Airport","Aeropuerto de Beauvais"),m:OTHER},
+ {s:0,n:P24("Autre / je ne sais pas","Other / not sure","Otro / no lo sé"),m:OTHER}
 ];
 let curD="A";
-const OPTD=[3,4,7];
+const OPTD=[3,4];
 const DIRS={
  air:{fr:[["J'arrive","prise en charge à l'aéroport"],["Je pars","dépose à l'aéroport"]],en:[["I'm arriving","pick-up at the airport"],["I'm leaving","drop-off at the airport"]],es:[["Llego","recogida en el aeropuerto"],["Me voy","le dejamos en el aeropuerto"]]},
  rail:{fr:[["J'arrive en train","prise en charge à la gare"],["Je prends le train","dépose à la gare"]],en:[["Arriving by train","pick-up at the station"],["Taking a train","drop-off at the station"]],es:[["Llego en tren","recogida en la estación"],["Tomo el tren","le dejamos en la estación"]]}};
-const PLB={0:{fr:["Terminal d'arrivée","Terminal de départ"],en:["Arrival terminal","Departure terminal"],es:["Terminal de llegada","Terminal de salida"]},
- 1:{fr:["Aéroport d'arrivée","Aéroport de départ"],en:["Arrival airport","Departure airport"],es:["Aeropuerto de llegada","Aeropuerto de salida"]},
- 2:{fr:["Gare d'arrivée","Gare de départ"],en:["Arrival station","Departure station"],es:["Estación de llegada","Estación de salida"]}};
-const hasPts=()=>PTS.some(p=>p.s===+$("fs").value);
+const PLB={0:{fr:["Aéroport et terminal d'arrivée","Aéroport et terminal de départ"],en:["Arrival airport and terminal","Departure airport and terminal"],es:["Aeropuerto y terminal de llegada","Aeropuerto y terminal de salida"]},
+ 1:{fr:["Gare d'arrivée","Gare de départ"],en:["Arrival station","Departure station"],es:["Estación de llegada","Estación de salida"]}};
+const hasPts=()=>PTS.some(p=>SV(p)===+$("fs").value);
 const isArr=()=>hasPts()&&curD==="A";
 function pts(){
-  const t=T[cur], sv=+$("fs").value, list=PTS.map((p,i)=>[p,i]).filter(x=>x[0].s===sv), keep=$("fm").value, has=list.length>0, arr=has&&curD==="A", rail=sv===2;
+  const t=T[cur], sv=+$("fs").value, list=PTS.map((p,i)=>[p,i]).filter(x=>SV(x[0])===sv), keep=$("fm").value, has=list.length>0, arr=has&&curD==="A", rail=sv===1;
   $("sdw").hidden=!has;
+  $("kdw").hidden=sv!==4; $("kd").innerHTML=KD[cur].map((x,i)=>`<button type="button" class="chip" data-k="${i}" aria-pressed="${i===curK}">${esc(x)}</button>`).join("");
+  $("ftc").hidden=sv!==2; $("ftc").innerHTML=DCH.map(x=>`<button type="button" class="chip" data-v="${esc(x)}" aria-pressed="${$("ft").value===x}">${esc(x)}</button>`).join("");
   $("ftl").textContent=arr?t.ltA:t.lt;
   $("ft").placeholder=OPTD.includes(sv)?t.opt:t.pt;
   $("ff").placeholder=t.pf; $("ffb").hidden=true;
@@ -580,6 +584,8 @@ function render(l){
 
 $("fs").addEventListener("change", () => { RET = false; pts(); });
 $("fm").addEventListener("change", () => { pts(); if (isOwn()) $("ff").focus(); });
+$("kd").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) { curK = curK === +b.dataset.k ? -1 : +b.dataset.k; pts(); } });
+$("ftc").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) { $("ft").value = b.dataset.v; $("ft").classList.remove("err"); pts(); } });
 $("ffb").addEventListener("click", () => { $("fm").selectedIndex = 0; pts(); $("fm").focus(); });
 $("sd").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (b) { curD = b.dataset.d; pts(); } });
 $("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { curW = +b.dataset.w; seg(); pts(); } });
@@ -600,9 +606,10 @@ $("form").addEventListener("submit", e => {
   if (curW === 1) { const [y,m,d] = $("fd").value.split("-"); when = k.on + " " + d + "/" + m + "/" + y + " " + k.at + " " + $("fh").value; }
   const sp = cur === "fr" ? " : " : ": ";
   const lines = [t.hello, k.svc + sp + S[sv][cur][0]];
-  if (has) { const p = PTS[+$("fm").value] || PTS[0]; lines.push(k.dir + sp + DIRS[sv === 2 ? "rail" : "air"][cur][arr ? 0 : 1][0]);
+  if (sv === 4 && curK >= 0) lines.push(t.kdk + sp + KD[cur][curK]);
+  if (has) { const p = PTS[+$("fm").value] || PTS[0]; lines.push(k.dir + sp + DIRS[sv === 1 ? "rail" : "air"][cur][arr ? 0 : 1][0]);
     if (arr && isOwn()) lines.push(k.from + sp + $("ff").value.trim(), t.ltA + sp + $("ft").value.trim());
-    else if (arr) { lines.push(k.pk + sp + p.n[cur], k.mp + sp + meet(p)[cur]); if ($("fv").value.trim()) lines.push((sv === 2 ? t.flR : t.flA) + sp + $("fv").value.trim().toUpperCase()); lines.push(t.ltA + sp + $("ft").value.trim()); }
+    else if (arr) { lines.push(k.pk + sp + p.n[cur], k.mp + sp + meet(p)[cur]); if ($("fv").value.trim()) lines.push((sv === 1 ? t.flR : t.flA) + sp + $("fv").value.trim().toUpperCase()); lines.push(t.ltA + sp + $("ft").value.trim()); }
     else lines.push(k.from + sp + $("ff").value.trim(), k.to + sp + p.n[cur]); }
   else { lines.push(k.from + sp + $("ff").value.trim()); if ($("ft").value.trim()) lines.push(k.to + sp + $("ft").value.trim()); }
   lines.push(k.when + sp + when, k.pax + sp + $("fp").value + " · " + k.bags + sp + $("fb").value);
@@ -610,7 +617,7 @@ $("form").addEventListener("submit", e => {
   if ($("fn").value.trim()) lines.push(k.name + sp + $("fn").value.trim());
   if ($("fr").checked) { const o = memGet() || {}, f = $("ffw").hidden ? "" : $("ff").value.trim(), to = $("ftw").hidden ? "" : $("ft").value.trim();
     const adr = [f, to].concat(o.adr || []).filter((a, i, A) => a && A.indexOf(a) === i).slice(0, 8);
-    memSet({name: $("fn").value.trim(), pax: $("fp").value, bags: $("fb").value, child: $("fc").checked, adr,
+    memSet({v: 2, name: $("fn").value.trim(), pax: $("fp").value, bags: $("fb").value, child: $("fc").checked, adr,
       last: {svc: $("fs").value, d: curD, pt: $("lm").hidden ? null : $("fm").value, from: f, to}}); meBox(); }
   window.open(wa(lines.join("\n")), "_blank", "noopener");
 });
@@ -634,13 +641,13 @@ function fillFrom(m,trip){
   if(m.name)$("fn").value=m.name;
   if(m.pax)$("fp").value=m.pax; if(m.bags)$("fb").value=m.bags;
   $("fc").checked=!!m.child;
-  if(trip&&m.last){ $("fs").value=m.last.svc; curD=m.last.d||"A"; pts(); if(m.last.pt!=null&&!$("lm").hidden)$("fm").value=m.last.pt; pts(); $("ff").value=m.last.from||""; $("ft").value=m.last.to||""; }
+  if(trip&&m.last&&m.v===2){ $("fs").value=m.last.svc; curD=m.last.d||"A"; pts(); if(m.last.pt!=null&&!$("lm").hidden)$("fm").value=m.last.pt; pts(); $("ff").value=m.last.from||""; $("ft").value=m.last.to||""; }
 }
 function meBox(){
   const m=memGet(); $("me").hidden=!m;
   if(!m)return;
   const t=T[cur]; $("meh").textContent=t.hi+(m.name?", "+m.name:"")+" !";
-  $("again").hidden=$("back").hidden=!m.last;
+  $("again").hidden=$("back").hidden=!(m.last&&m.v===2);
   $("adr").innerHTML=(m.adr||[]).map(a=>`<option value="${esc(a)}">`).join("");
 }
 $("again").addEventListener("click",()=>{const m=memGet(); if(m){RET=false; fillFrom(m,true); $(isArr()?"ft":"ff").focus();}});
@@ -652,6 +659,8 @@ try { saved = localStorage.getItem("mcv-lang"); } catch (e) {}
 const nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
 render(T[saved] ? saved : (T[nav] ? nav : "en"));
 { const m = memGet(); if (m) fillFrom(m, false); meBox(); }
+{ const q = new URLSearchParams(location.search).get("s"), QS = {aeroports:0, aeroport:0, gares:1, gare:1, parcs:2, shopping:2, dispo:3, mesure:4};
+  if (q && QS[q] != null) { $("fs").value = QS[q]; RET = false; pts(); } }
 }
 </script>
 </body>
