@@ -294,7 +294,7 @@ const G=[
  {g:"hour",ic:"clock",ids:["dispo"],n:{fr:"Mise à disposition",en:"Hourly chauffeur service",es:"Chófer por horas"},s:{fr:"Votre chauffeur à l'heure · 2 heures minimum",en:"Your chauffeur by the hour · 2 hours minimum",es:"Su chófer por horas · mínimo 2 horas"}},
  {g:"mesure",ic:"pen",href:"../?s=mesure#devis",n:{fr:"Sur mesure",en:"Bespoke service",es:"A medida"},s:{fr:"City Tour, longue distance, Europe, salons, mariages",en:"City Tour, long distance, Europe, trade fairs, weddings",es:"Tour por París, larga distancia, Europa, ferias, bodas"}}];
 let curG=null;
-const GBG={air:"aeroports",rail:"gares",dis:"parcs",hour:"dispo"},RBG={"cdg-rd":"aeroports","cdg-rg":"aeroports","ory-rd":"orly","ory-rg":"orly",lbg:"bourget",bva:"beauvais","par-dis":"parcs","cdg-dis":"parcs","ory-dis":"parcs",dispo:"dispo",gare:"gares"},HAVE=new Set(["aeroports","gares","parcs","dispo","bourget","mesure","city","route"]),FALL={orly:"aeroports",beauvais:"bourget",asterix:"parcs"};
+const GBG={air:"aeroports",rail:"gares",dis:"parcs",hour:"dispo"},RBG={"cdg-rd":"aeroports","cdg-rg":"aeroports","ory-rd":"orly","ory-rg":"orly",lbg:"bourget",bva:"beauvais","par-dis":"parcs","cdg-dis":"parcs","ory-dis":"parcs",dispo:"dispo",gare:"gares"},HAVE=new Set(["aeroports","gares","parcs","dispo","bourget","mesure","city","route","orly","beauvais","asterix"]),FALL={orly:"aeroports",beauvais:"bourget",asterix:"parcs"};
 let bgCur="",bgI=0;
 const bgKey=k=>k&&!HAVE.has(k)?(FALL[k]||""):k;
 function updBg(){ let k=step>1&&sel?RBG[sel.id]:(curG?GBG[curG]:(sel?RBG[sel.id]:"")); if(k&&!HAVE.has(k))k=FALL[k]||"";
