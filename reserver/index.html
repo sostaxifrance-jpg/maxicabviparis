@@ -47,6 +47,24 @@ h1{font:400 clamp(30px,8vw,44px)/1.1 Marcellus,serif;margin:8px 0 8px;background
 h2{font:400 22px Marcellus,serif;margin:0 0 4px;color:var(--gold2)}
 .sub{color:var(--mute);font-size:14px;margin:0 0 16px}
 .r.other,.r.other *{text-decoration:none;color:inherit}.r.other .tx small{color:var(--mute)}.r.other .pr{color:var(--gold2)}
+.svcbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.svcbg i{position:absolute;inset:-20px;background:center/cover no-repeat;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 6s ease-out;filter:blur(1px) saturate(1.05)}
+.svcbg i.on{opacity:1;transform:scale(1)}
+.svcbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.45) 0%,rgba(11,11,12,.70) 40%,rgba(11,11,12,.88) 75%,#0b0b0c 100%)}
+.prem{border:1px solid rgba(214,180,106,.45);background:linear-gradient(160deg,rgba(214,180,106,.12),rgba(214,180,106,.03));border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.prem b{display:block;font:500 12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+.prem p{margin:0 0 8px;font-size:14px;color:var(--ink)}
+.prem ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.prem li::before{content:"✓ ";color:var(--gold2)}
+.r .pr small{display:block;font:500 10.5px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-align:right;margin-top:2px}
+.gban{grid-column:1/-1;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/7;background:center/cover no-repeat;border:1px solid rgba(214,180,106,.4);box-shadow:0 18px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;animation:gin .6s ease}
+.gban::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,8,9,.88))}
+.gban b,.gban small{position:relative}
+.gban b{font:400 26px Marcellus,serif;color:var(--gold2);line-height:1.1}
+.gban small{font:500 11px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.gban[hidden]{display:none}.gban.sm{aspect-ratio:16/6;margin:0 0 14px}
+@keyframes gin{from{opacity:0;transform:translateY(8px)}}
+.r{background:linear-gradient(160deg,rgba(28,26,29,.86),rgba(21,20,22,.86));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .gback{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--gold2);font:500 14px Jost,sans-serif;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
 .routes{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:620px){.routes{grid-template-columns:1fr 1fr}}
@@ -155,6 +173,7 @@ footer .fw{padding:11px 22px;font-size:15px}
 </style>
 </head>
 <body>
+<div class="svcbg" aria-hidden="true"><i></i><i></i></div>
 <header class="top">
   <img src="../img/icon.png" alt="">
   <b>MAXI CAB VIP</b>
@@ -174,12 +193,14 @@ footer .fw{padding:11px 22px;font-size:15px}
   <section class="step on" id="s1">
     <h2 data-t="s1">Votre trajet</h2>
     <p class="sub" data-t="s1s">Prix pour le véhicule entier, jusqu'à 7 passagers.</p>
+    <div class="prem"><b data-t="pmH">Service premium · prix fixe tout compris</b><p data-t="pmP">Un prix juste pour un service haut de gamme, sans mauvaise surprise.</p><ul id="pmL"></ul></div>
     <div class="routes" id="routes"></div>
   </section>
 
   <!-- 2. Sens et horaire -->
   <section class="step" id="s2">
     <button class="back" type="button" data-go="1" data-t="back">← Retour</button>
+    <div class="gban sm" id="s2b" hidden></div>
     <h2 data-t="s2">Sens et horaire</h2>
     <p class="sub" id="s2s"></p>
     <div class="seg" id="dir"></div>
@@ -273,17 +294,24 @@ const G=[
  {g:"hour",ic:"clock",ids:["dispo"],n:{fr:"Mise à disposition",en:"Hourly chauffeur service",es:"Chófer por horas"},s:{fr:"Votre chauffeur à l'heure · 2 heures minimum",en:"Your chauffeur by the hour · 2 hours minimum",es:"Su chófer por horas · mínimo 2 horas"}},
  {g:"mesure",ic:"pen",href:"../?s=mesure#devis",n:{fr:"Sur mesure",en:"Bespoke service",es:"A medida"},s:{fr:"City Tour, longue distance, Europe, salons, mariages",en:"City Tour, long distance, Europe, trade fairs, weddings",es:"Tour por París, larga distancia, Europa, ferias, bodas"}}];
 let curG=null;
+const GBG={air:"aeroports",rail:"gares",dis:"parcs",hour:"dispo"},RBG={"cdg-rd":"aeroports","cdg-rg":"aeroports","ory-rd":"orly","ory-rg":"orly",lbg:"bourget",bva:"beauvais","par-dis":"parcs","cdg-dis":"parcs","ory-dis":"parcs",dispo:"dispo",gare:"gares"},HAVE=new Set(["aeroports","gares","parcs","dispo","bourget","mesure","city","route"]),FALL={orly:"aeroports",beauvais:"bourget",asterix:"parcs"};
+let bgCur="",bgI=0;
+const bgKey=k=>k&&!HAVE.has(k)?(FALL[k]||""):k;
+function updBg(){ let k=step>1&&sel?RBG[sel.id]:(curG?GBG[curG]:(sel?RBG[sel.id]:"")); if(k&&!HAVE.has(k))k=FALL[k]||"";
+ const sb=$("s2b"); if(sb){ const rk=sel?bgKey(RBG[sel.id]):""; sb.hidden=!rk; if(rk){ sb.style.backgroundImage=`url(../img/${rk}.jpg)`; sb.innerHTML=`<small>${esc(T[L].pmH.split("·")[0].trim())}</small><b>${esc(sel.n[L])}</b>`; } }
+ if(k===bgCur)return; bgCur=k; const L2=document.querySelectorAll(".svcbg i"); L2[bgI].classList.remove("on"); if(!k)return; bgI^=1; L2[bgI].style.backgroundImage=`url(../img/${k}.jpg)`; L2[bgI].classList.add("on"); }
+
 const ALL={fr:"← Tous les services",en:"← All services",es:"← Todos los servicios"}, FROM={fr:"dès ",en:"from ",es:"desde "};
-function rTile(r){ return `<button type="button" class="r" data-id="${r.id}" aria-pressed="${sel&&sel.id===r.id}"><span class="ic">${svg(I[r.ic])}</span><span class="tx"><b>${esc(r.n[L])}</b><small>${esc(r.s[L])}</small></span><span class="pr">${r.k==="hour"?eur(r.ph)+"/h":r.pA===r.pB?eur(r.pA):FROM[L]+eur(Math.min(r.pA,r.pB))}</span></button>`; }
+function rTile(r){ return `<button type="button" class="r" data-id="${r.id}" aria-pressed="${sel&&sel.id===r.id}"><span class="ic">${svg(I[r.ic])}</span><span class="tx"><b>${esc(r.n[L])}</b><small>${esc(r.s[L])}</small></span><span class="pr">${r.k==="hour"?eur(r.ph)+"/h":r.pA===r.pB?eur(r.pA):FROM[L]+eur(Math.min(r.pA,r.pB))}<small>${esc(T[L].tc)}</small></span></button>`; }
 function routesUI(){
- const t=T[L], grp=G.find(x=>x.g===curG);
+ const t=T[L], grp=G.find(x=>x.g===curG); updBg(); $("pmL").innerHTML=t.pmL.map(x=>`<li>${esc(x)}</li>`).join("");
  if(!grp){
   $("routes").innerHTML=G.map(x=>{ const rs=(x.ids||[]).map(id=>R.find(r=>r.id===id)), pr=x.g==="hour"?eur(rs[0].ph)+"/h":rs.length?(()=>{const v=rs.flatMap(r=>[r.pA,r.pB]),lo=Math.min(...v);return (Math.max(...v)>lo?FROM[L]:"")+eur(lo);})():esc(t.quote);
-   const inner=`<span class="ic">${svg(I[x.ic])}</span><span class="tx"><b>${esc(x.n[L])}</b><small>${esc(x.s[L])}</small></span><span class="pr">${pr}${x.href?" →":""}</span>`;
+   const inner=`<span class="ic">${svg(I[x.ic])}</span><span class="tx"><b>${esc(x.n[L])}</b><small>${esc(x.s[L])}</small></span><span class="pr">${pr}${x.href?" →":"<small>"+esc(t.tc)+"</small>"}</span>`;
    return x.href?`<a class="r other" href="${x.href}">${inner}</a>`:`<button type="button" class="r" data-g="${x.g}" aria-pressed="${!!sel&&(x.ids||[]).includes(sel.id)}">${inner}</button>`; }).join("");
   return;
  }
- $("routes").innerHTML=`<button type="button" class="gback" data-back="1">${esc(ALL[L])}</button>`+grp.ids.map(id=>rTile(R.find(r=>r.id===id))).join("")+
+ $("routes").innerHTML=`<button type="button" class="gback" data-back="1">${esc(ALL[L])}</button><div class="gban" style="background-image:url(../img/${bgKey(GBG[grp.g])}.jpg)"><small>${esc(t.pmH.split("·")[0].trim())}</small><b>${esc(grp.n[L])}</b></div>`+grp.ids.map(id=>rTile(R.find(r=>r.id===id))).join("")+
   (grp.x?`<a class="r other" href="../?s=${grp.q}#devis"><span class="ic">${svg(I.pen)}</span><span class="tx"><b>${esc(grp.x[L])}</b><small>${esc(t.quote)}</small></span><span class="pr">→</span></a>`:"");
 }
 const R=[
@@ -308,7 +336,7 @@ const plList=()=>!sel?null:/^cdg/.test(sel.id)?CDG:/^ory/.test(sel.id)?ORY:sel.i
 R.forEach(r=>{ if(r.p!=null){r.pA=r.pB=r.p; r.qA=r.qB=r.q; r.aA=r.aB=r.a; if(r.ap==null)r.ap=true;} });
 const T={
 fr:{home:"Site",eye:"Réservation en ligne · 1 minute",h1:"Réservez votre Classe V",lead:"Prix fixe annoncé, accueil personnalisé et paiement sécurisé, en ligne ou à bord.",perks:["Mercedes Classe V · 7 places","Accueil pancarte","Suivi du vol","Wi-Fi · eau · chargeurs","Siège enfant offert"],
-s1:"Votre trajet",s1s:"Prix pour le véhicule entier, jusqu'à 7 passagers.",other:"Autre trajet",others:"Banlieue, Disneyland, mise à disposition, longue distance",quote:"Devis gratuit",
+s1:"Votre trajet",s1s:"Prix pour le véhicule entier, jusqu'à 7 passagers.",pmH:"Service premium · prix fixe tout compris",pmP:"Un prix juste pour un service haut de gamme, sans mauvaise surprise.",pmL:["Mercedes Classe V Exclusive","Chauffeur professionnel depuis 11 ans","Taxi officiel · voies dédiées","Accueil avec pancarte à votre nom","Attente, bagages et siège enfant inclus"],tc:"tout compris",other:"Autre trajet",others:"Banlieue, Disneyland, mise à disposition, longue distance",quote:"Devis gratuit",
 back:"← Retour",s2:"Sens et horaire",hrs:"Durée de la mise à disposition",hrH:"2 heures minimum.",timeH:"Heure de prise en charge",hrPol:"Mise à disposition : toute heure entamée est due. Les heures supplémentaires se règlent à bord, au même tarif.",hrLink:"Au-delà de 12 heures, nous vous envoyons votre lien de paiement personnalisé par e-mail ou WhatsApp.",disA:["Aller à Disneyland","Prise en charge à l'heure choisie"],disD:["Retour de Disneyland","Depuis votre hôtel ou le parc"],adHA:"Hôtel ou adresse de destination à Disneyland",adHD:"Hôtel ou adresse de prise en charge à Disneyland",adPA:"Adresse de prise en charge à Paris",adPD:"Adresse de destination à Paris",plA:["Terminal d'arrivée","Gare d'arrivée"],plD:["Terminal de départ","Gare de départ"],plR:["Terminal du retour","Gare du retour"],plC:"Choisissez…",plU:"Je ne sais pas encore",plO:"✎ Autre lieu : j'écris mon adresse de prise en charge",plOB:"← Choisir un terminal ou une gare dans la liste",phO:"Ex. : un hôtel près de l'aéroport, ou l'adresse où vous êtes",plHA:["Accueil personnalisé juste après la douane, avec une pancarte à votre nom.","Accueil en tête de train, avec une pancarte à votre nom."],rtimeA:"Heure d'arrivée prévue du retour",dirA:["J'arrive","Accueil avec pancarte à votre nom, vol ou train suivi en temps réel"],dirD:["Je pars","Prise en charge à votre adresse à l'heure choisie"],
 date:"Date",time:"Heure de prise en charge",timeA:"Heure d'arrivée prévue",flA:"Numéro de vol",flR:"Numéro de train",flh:"Important : il nous permet de suivre votre {x} en temps réel et de préparer un accueil parfait, même en cas de retard.",flx:["vol","train"],adA:"Adresse de destination",adD:"Adresse de prise en charge",
 s3:"Passagers et coordonnées",s3s:"Pour vous confirmer la réservation et vous accueillir.",pax:"Passagers",bags:"Bagages",bBig:"Grande valise (soute)",bMed:"Valise moyenne",bCab:"Bagage cabine",bMax:"Capacité maximale de la Classe V : 4 grandes valises, 2 moyennes et 5 bagages cabine. Plus de bagages ?",bQ:"Demandez un devis",kid:"Siège bébé ou rehausseur (offert)",phN:"Martin Dupont",phS:"Famille Dupont",name:"Votre nom",sign:"Nom affiché sur la tablette d'accueil",signh:"C'est ce nom que vous verrez à la sortie, sur la tablette de votre chauffeur.",phone:"Téléphone (WhatsApp)",email:"E-mail",msg:"Précision (facultatif)",
@@ -319,7 +347,7 @@ doneH:"Réservation enregistrée",doneT:"Merci {n} ! Votre demande est bien arri
 failH:"Presque fini",failT:"La connexion a échoué. Envoyez votre réservation sur WhatsApp en un clic : tout est déjà rempli.",waSend:"Envoyer sur WhatsApp",
 err:"Merci de compléter les champs en rouge.",hello:"Bonjour, je réserve :"},
 en:{home:"Website",eye:"Online booking · 1 minute",h1:"Book your V-Class",lead:"Fixed price upfront, personal meet-and-greet and secure payment, online or on board.",perks:["Mercedes V-Class · 7 seats","Name-sign welcome","Flight tracking","Wi-Fi · water · chargers","Free child seat"],
-s1:"Your journey",s1s:"Price for the whole vehicle, up to 7 passengers.",other:"Other journey",others:"Suburbs, Disneyland, hourly hire, long distance",quote:"Free quote",
+s1:"Your journey",s1s:"Price for the whole vehicle, up to 7 passengers.",pmH:"Premium service · fixed all-inclusive price",pmP:"A fair price for a high-end service, with no unpleasant surprises.",pmL:["Mercedes V-Class Exclusive","Professional chauffeur for 11 years","Official taxi · dedicated lanes","Welcome with a sign bearing your name","Waiting time, luggage and child seat included"],tc:"all inclusive",other:"Other journey",others:"Suburbs, Disneyland, hourly hire, long distance",quote:"Free quote",
 back:"← Back",s2:"Direction and time",hrs:"Hire duration",hrH:"2 hours minimum.",timeH:"Pick-up time",hrPol:"Hourly hire: any hour started is charged in full. Extra hours are paid on board at the same rate.",hrLink:"For more than 12 hours, we will send you a personal payment link by email or WhatsApp.",disA:["To Disneyland","Pick-up at the time you choose"],disD:["Back from Disneyland","From your hotel or the park"],adHA:"Destination hotel or address at Disneyland",adHD:"Pick-up hotel or address at Disneyland",adPA:"Pick-up address in Paris",adPD:"Destination address in Paris",plA:["Arrival terminal","Arrival station"],plD:["Departure terminal","Departure station"],plR:["Return terminal","Return station"],plC:"Choose…",plU:"Not sure yet",plO:"✎ Somewhere else: I'll type my pick-up address",plOB:"← Choose a terminal or station from the list",phO:"E.g. a hotel near the airport, or where you are now",plHA:["Personal meet-and-greet right after customs, with a sign bearing your name.","We meet you at the front of the train, with a sign bearing your name."],rtimeA:"Return estimated arrival time",dirA:["I'm arriving","We welcome you with a name sign; your flight or train is tracked live"],dirD:["I'm leaving","Pick-up at your address at the time you choose"],
 date:"Date",time:"Pick-up time",timeA:"Scheduled arrival time",flA:"Flight number",flR:"Train number",flh:"Important: it lets us follow your {x} in real time and prepare the perfect welcome, even if you are delayed.",flx:["flight","train"],adA:"Destination address",adD:"Pick-up address",
 s3:"Passengers and contact",s3s:"So we can confirm your booking and welcome you.",pax:"Passengers",bags:"Luggage",bBig:"Large suitcase (checked)",bMed:"Medium suitcase",bCab:"Cabin bag",bMax:"Maximum capacity: 4 large suitcases, 2 medium and 5 cabin bags. More luggage?",bQ:"Ask for a quote",kid:"Baby seat or booster (free)",phN:"John Smith",phS:"The Smith Family",name:"Your name",sign:"Name shown on the welcome tablet",signh:"This is the name you will see at the exit, on your chauffeur's tablet.",phone:"Phone (WhatsApp)",email:"Email",msg:"Notes (optional)",
@@ -330,7 +358,7 @@ doneH:"Booking received",doneT:"Thank you {n}! Your request has arrived. We will
 failH:"Almost done",failT:"The connection failed. Send your booking on WhatsApp in one tap: everything is already filled in.",waSend:"Send on WhatsApp",
 err:"Please complete the fields in red.",hello:"Hello, I'd like to book:"},
 es:{home:"Web",eye:"Reserva en línea · 1 minuto",h1:"Reserve su Clase V",lead:"Precio fijo por adelantado, recibimiento personalizado y pago seguro, en línea o a bordo.",perks:["Mercedes Clase V · 7 plazas","Cartel con su nombre","Seguimiento del vuelo","Wi-Fi · agua · cargadores","Silla infantil gratis"],
-s1:"Su trayecto",s1s:"Precio por el vehículo completo, hasta 7 pasajeros.",other:"Otro trayecto",others:"Afueras, Disneyland, por horas, larga distancia",quote:"Presupuesto gratis",
+s1:"Su trayecto",s1s:"Precio por el vehículo completo, hasta 7 pasajeros.",pmH:"Servicio premium · precio fijo todo incluido",pmP:"Un precio justo para un servicio de alta gama, sin sorpresas.",pmL:["Mercedes Clase V Exclusive","Chófer profesional desde hace 11 años","Taxi oficial · carriles dedicados","Recibimiento con un cartel con su nombre","Espera, equipaje y silla infantil incluidos"],tc:"todo incluido",other:"Otro trayecto",others:"Afueras, Disneyland, por horas, larga distancia",quote:"Presupuesto gratis",
 back:"← Volver",s2:"Sentido y horario",hrs:"Duración del servicio",hrH:"Mínimo 2 horas.",timeH:"Hora de recogida",hrPol:"Servicio por horas: toda hora empezada se cobra entera. Las horas adicionales se pagan a bordo, a la misma tarifa.",hrLink:"Para más de 12 horas, le enviaremos su enlace de pago personalizado por correo o WhatsApp.",disA:["Ida a Disneyland","Recogida a la hora elegida"],disD:["Vuelta de Disneyland","Desde su hotel o el parque"],adHA:"Hotel o dirección de destino en Disneyland",adHD:"Hotel o dirección de recogida en Disneyland",adPA:"Dirección de recogida en París",adPD:"Dirección de destino en París",plA:["Terminal de llegada","Estación de llegada"],plD:["Terminal de salida","Estación de salida"],plR:["Terminal de la vuelta","Estación de la vuelta"],plC:"Elija…",plU:"Aún no lo sé",plO:"✎ Otro lugar: escribo mi dirección de recogida",plOB:"← Elegir una terminal o estación de la lista",phO:"Ej.: un hotel cerca del aeropuerto, o donde se encuentra",plHA:["Recibimiento personalizado justo después de la aduana, con un cartel con su nombre.","Le recibimos en la cabeza del tren, con un cartel con su nombre."],rtimeA:"Hora prevista de llegada de la vuelta",dirA:["Llego","Le recibimos con un cartel con su nombre; seguimos su vuelo o tren"],dirD:["Me voy","Recogida en su dirección a la hora elegida"],
 date:"Fecha",time:"Hora de recogida",timeA:"Hora de llegada prevista",flA:"Número de vuelo",flR:"Número de tren",flh:"Importante: nos permite seguir su {x} en tiempo real y preparar un recibimiento perfecto, incluso si hay retraso.",flx:["vuelo","tren"],adA:"Dirección de destino",adD:"Dirección de recogida",
 s3:"Pasajeros y contacto",s3s:"Para confirmar su reserva y recibirle.",pax:"Pasajeros",bags:"Maletas",bBig:"Maleta grande (bodega)",bMed:"Maleta mediana",bCab:"Equipaje de cabina",bMax:"Capacidad máxima: 4 maletas grandes, 2 medianas y 5 de cabina. ¿Más equipaje?",bQ:"Pida un presupuesto",kid:"Silla de bebé o alzador (gratis)",phN:"Juan García",phS:"Familia García",name:"Su nombre",sign:"Nombre en la tableta de bienvenida",signh:"Es el nombre que verá a la salida, en la tableta de su chófer.",phone:"Teléfono (WhatsApp)",email:"Correo",msg:"Nota (opcional)",
@@ -385,7 +413,7 @@ function sgPrev(){ const t=T[L]; $("nm").placeholder=t.phN; $("sg").placeholder=
 function go(s){
  step=s; document.querySelectorAll(".step").forEach((e,i)=>e.classList.toggle("on",i+1===s));
  document.querySelectorAll(".prog i").forEach((e,i)=>e.classList.toggle("on",i<Math.min(s,4)));
- if(s===4)recap(); bar(); window.scrollTo({top:document.querySelector(".prog").offsetTop-80,behavior:"smooth"});
+ if(s===4)recap(); bar(); updBg(); window.scrollTo({top:document.querySelector(".prog").offsetTop-80,behavior:"smooth"});
 }
 function bar(){
  const t=T[L], b=$("bar"); b.classList.toggle("on",!!sel&&step<4);
@@ -493,6 +521,7 @@ const pre=qs.get("trajet"); if(pre){sel=R.find(r=>r.id===pre)||null;}
 const QG={aeroports:"air",aeroport:"air",gares:"rail",gare:"rail",parcs:"dis",shopping:"dis",dispo:"hour"}, sq=qs.get("service")||qs.get("s");
 if(!sel&&sq&&QG[sq]){ const x=G.find(y=>y.g===QG[sq]); if(x.ids.length===1)sel=R.find(r=>r.id===x.ids[0]); else curG=x.g; }
 render(); if(sel)go(2);
+setTimeout(()=>[...HAVE].forEach(k=>{if(k!=="city"&&k!=="route"){const im=new Image(); im.src=`../img/${k}.jpg`;}}),1500);
 </script>
 </body>
 </html>
