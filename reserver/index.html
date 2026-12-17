@@ -74,6 +74,11 @@ input::placeholder{color:#6f6758;opacity:1}
 input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,180,106,.15)}
 input.err{border-color:#e07a6a;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bag3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bag3 .f{grid-column:auto}
+.bag3 .stp output{font-size:16px}
+.bag3 .stp{gap:4px;padding:4px}.bag3 .stp button{width:32px;height:34px}
+.bag3 .lb{font-size:12px;min-height:30px;line-height:1.25}
 .chk{flex-direction:row;align-items:center;gap:10px;font-size:14.5px;color:var(--ink);cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--gold)}
 .stp{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:6px}
@@ -190,7 +195,7 @@ footer .fw{padding:11px 22px;font-size:15px}
     <p class="sub" data-t="s3s">Pour vous confirmer la réservation et vous accueillir.</p>
     <div class="fg">
       <div class="f h"><span class="lb" data-t="pax">Passagers</span><div class="stp"><button type="button" data-k="pax" data-v="-1" aria-label="-">−</button><output id="pax">2</output><button type="button" data-k="pax" data-v="1" aria-label="+">+</button></div></div>
-      <div class="f h"><span class="lb" data-t="bags">Bagages</span><div class="stp"><button type="button" data-k="bags" data-v="-1" aria-label="-">−</button><output id="bags">2</output><button type="button" data-k="bags" data-v="1" aria-label="+">+</button></div></div>
+      <div class="f bagw"><span class="lb" data-t="bags">Bagages</span><div class="bag3"><div class="f h3"><span class="lb" data-t="bBig"></span><div class="stp"><button type="button" data-k="big" data-v="-1" aria-label="-">−</button><output id="big">2</output><button type="button" data-k="big" data-v="1" aria-label="+">+</button></div></div><div class="f h3"><span class="lb" data-t="bMed"></span><div class="stp"><button type="button" data-k="med" data-v="-1" aria-label="-">−</button><output id="med">0</output><button type="button" data-k="med" data-v="1" aria-label="+">+</button></div></div><div class="f h3"><span class="lb" data-t="bCab"></span><div class="stp"><button type="button" data-k="cab" data-v="-1" aria-label="-">−</button><output id="cab">2</output><button type="button" data-k="cab" data-v="1" aria-label="+">+</button></div></div></div><p class="hint" id="bagh"></p></div>
       <div class="f"><label class="chk"><input type="checkbox" id="kid"><span data-t="kid">Siège bébé ou rehausseur (offert)</span></label></div>
       <div class="f"><label for="nm" data-t="name">Votre nom</label><input id="nm" autocomplete="name"></div>
       <div class="f sign" id="sgw">
@@ -264,7 +269,7 @@ fr:{home:"Site",eye:"Réservation en ligne · 1 minute",h1:"Réservez votre van"
 s1:"Votre trajet",s1s:"Prix pour le véhicule entier, jusqu'à 7 passagers.",other:"Autre trajet",others:"Banlieue, Disneyland, mise à disposition, longue distance",quote:"Devis gratuit",
 back:"← Retour",s2:"Sens et horaire",disA:["Aller à Disneyland","Prise en charge à l'heure choisie"],disD:["Retour de Disneyland","Depuis votre hôtel ou le parc"],adH:"Hôtel ou adresse à Disneyland",adP:"Adresse à Paris",dirA:["J'arrive","Accueil avec pancarte à votre nom, vol ou train suivi en temps réel"],dirD:["Je pars","Prise en charge à votre adresse à l'heure choisie"],
 date:"Date",time:"Heure de prise en charge",timeA:"Heure d'arrivée prévue",flA:"Numéro de vol",flR:"Numéro de train",flh:"Important : il nous permet de suivre votre {x} en temps réel et de préparer un accueil parfait, même en cas de retard.",flx:["vol","train"],adA:"Adresse de destination",adD:"Adresse de prise en charge",
-s3:"Passagers et coordonnées",s3s:"Pour vous confirmer la réservation et vous accueillir.",pax:"Passagers",bags:"Bagages",kid:"Siège bébé ou rehausseur (offert)",phN:"Martin Dupont",phS:"Famille Dupont",name:"Votre nom",sign:"Nom affiché sur la tablette d'accueil",signh:"C'est ce nom que vous verrez à la sortie, sur la tablette de votre chauffeur.",phone:"Téléphone (WhatsApp)",email:"E-mail",msg:"Précision (facultatif)",
+s3:"Passagers et coordonnées",s3s:"Pour vous confirmer la réservation et vous accueillir.",pax:"Passagers",bags:"Bagages",bBig:"Grande valise (soute)",bMed:"Valise moyenne",bCab:"Bagage cabine",bMax:"Capacité maximale du van : 4 grandes valises, 2 moyennes et 5 bagages cabine. Plus de bagages ?",bQ:"Demandez un devis",kid:"Siège bébé ou rehausseur (offert)",phN:"Martin Dupont",phS:"Famille Dupont",name:"Votre nom",sign:"Nom affiché sur la tablette d'accueil",signh:"C'est ce nom que vous verrez à la sortie, sur la tablette de votre chauffeur.",phone:"Téléphone (WhatsApp)",email:"E-mail",msg:"Précision (facultatif)",
 s4:"Votre réservation",tot:"Prix total",incl:"Inclus : attente et accueil pancarte, bagages, Wi-Fi, chargeurs, eau, siège enfant.",payNow:"Réserver et payer",board:"Payer à bord",boards:"acompte de {a} aujourd'hui, solde de {b} à bord",rtL:"Ajouter le retour : -10 % sur l'aller-retour",rtS:"Votre retour réservé en même temps, au même prix garanti",rdate:"Date du retour",rtime:"Heure de prise en charge du retour",rfl:"Numéro de vol ou de train du retour",save:"Vous économisez {x}",pol:"Annulation gratuite jusqu'à {h} h avant la prise en charge. Passé ce délai, ou en cas d'absence, 75 % du prix ({a}) restent dus : votre chauffeur a bloqué ce créneau et refusé d'autres courses.",okl:"J'accepte les conditions de réservation et d'annulation.",okE:"Merci de cocher la case pour accepter les conditions.",ret:"Retour",dep:"Acompte",bal:"Solde à bord",sec:"Paiement sécurisé par Qonto · carte bancaire · Apple Pay",next:"Continuer",review:"Vérifier",
 k:{sign:"Tablette",trip:"Trajet",dir:"Sens",when:"Date",fl:"Vol / train",adr:"Adresse",pax:"Passagers",kid:"Siège enfant",name:"Nom",phone:"Téléphone",email:"E-mail",msg:"Précision",pay:"Paiement",yes:"oui",online:"en ligne",onboard:"à bord"},
 pick:"Choisissez un trajet",sending:"Envoi…",
@@ -275,7 +280,7 @@ en:{home:"Website",eye:"Online booking · 1 minute",h1:"Book your van",lead:"Fix
 s1:"Your journey",s1s:"Price for the whole vehicle, up to 7 passengers.",other:"Other journey",others:"Suburbs, Disneyland, hourly hire, long distance",quote:"Free quote",
 back:"← Back",s2:"Direction and time",disA:["To Disneyland","Pick-up at the time you choose"],disD:["Back from Disneyland","From your hotel or the park"],adH:"Hotel or address at Disneyland",adP:"Address in Paris",dirA:["I'm arriving","We welcome you with a name sign; your flight or train is tracked live"],dirD:["I'm leaving","Pick-up at your address at the time you choose"],
 date:"Date",time:"Pick-up time",timeA:"Scheduled arrival time",flA:"Flight number",flR:"Train number",flh:"Important: it lets us follow your {x} in real time and prepare the perfect welcome, even if you are delayed.",flx:["flight","train"],adA:"Destination address",adD:"Pick-up address",
-s3:"Passengers and contact",s3s:"So we can confirm your booking and welcome you.",pax:"Passengers",bags:"Luggage",kid:"Baby seat or booster (free)",phN:"John Smith",phS:"The Smith Family",name:"Your name",sign:"Name shown on the welcome tablet",signh:"This is the name you will see at the exit, on your chauffeur's tablet.",phone:"Phone (WhatsApp)",email:"Email",msg:"Notes (optional)",
+s3:"Passengers and contact",s3s:"So we can confirm your booking and welcome you.",pax:"Passengers",bags:"Luggage",bBig:"Large suitcase (checked)",bMed:"Medium suitcase",bCab:"Cabin bag",bMax:"Maximum capacity: 4 large suitcases, 2 medium and 5 cabin bags. More luggage?",bQ:"Ask for a quote",kid:"Baby seat or booster (free)",phN:"John Smith",phS:"The Smith Family",name:"Your name",sign:"Name shown on the welcome tablet",signh:"This is the name you will see at the exit, on your chauffeur's tablet.",phone:"Phone (WhatsApp)",email:"Email",msg:"Notes (optional)",
 s4:"Your booking",tot:"Total price",incl:"Included: waiting time and name-sign welcome, luggage, Wi-Fi, chargers, water, child seat.",payNow:"Book and pay",board:"Pay on board",boards:"{a} deposit today, {b} balance on board",rtL:"Add your return trip: 10% off the round trip",rtS:"Your return booked at the same time, at the same guaranteed price",rdate:"Return date",rtime:"Return pick-up time",rfl:"Return flight or train number",save:"You save {x}",pol:"Free cancellation up to {h} hours before pick-up. After that, or if you do not show up, 75% of the price ({a}) is due: your chauffeur has reserved this slot and turned down other rides.",okl:"I accept the booking and cancellation terms.",okE:"Please tick the box to accept the terms.",ret:"Return",dep:"Deposit",bal:"Balance on board",sec:"Secure payment by Qonto · card · Apple Pay",next:"Continue",review:"Review",
 k:{sign:"Tablet",trip:"Journey",dir:"Direction",when:"Date",fl:"Flight / train",adr:"Address",pax:"Passengers",kid:"Child seat",name:"Name",phone:"Phone",email:"Email",msg:"Notes",pay:"Payment",yes:"yes",online:"online",onboard:"on board"},
 pick:"Choose a journey",sending:"Sending…",
@@ -286,7 +291,7 @@ es:{home:"Web",eye:"Reserva en línea · 1 minuto",h1:"Reserve su van",lead:"Pre
 s1:"Su trayecto",s1s:"Precio por el vehículo completo, hasta 7 pasajeros.",other:"Otro trayecto",others:"Afueras, Disneyland, por horas, larga distancia",quote:"Presupuesto gratis",
 back:"← Volver",s2:"Sentido y horario",disA:["Ida a Disneyland","Recogida a la hora elegida"],disD:["Vuelta de Disneyland","Desde su hotel o el parque"],adH:"Hotel o dirección en Disneyland",adP:"Dirección en París",dirA:["Llego","Le recibimos con un cartel con su nombre; seguimos su vuelo o tren"],dirD:["Me voy","Recogida en su dirección a la hora elegida"],
 date:"Fecha",time:"Hora de recogida",timeA:"Hora de llegada prevista",flA:"Número de vuelo",flR:"Número de tren",flh:"Importante: nos permite seguir su {x} en tiempo real y preparar un recibimiento perfecto, incluso si hay retraso.",flx:["vuelo","tren"],adA:"Dirección de destino",adD:"Dirección de recogida",
-s3:"Pasajeros y contacto",s3s:"Para confirmar su reserva y recibirle.",pax:"Pasajeros",bags:"Maletas",kid:"Silla de bebé o alzador (gratis)",phN:"Juan García",phS:"Familia García",name:"Su nombre",sign:"Nombre en la tableta de bienvenida",signh:"Es el nombre que verá a la salida, en la tableta de su chófer.",phone:"Teléfono (WhatsApp)",email:"Correo",msg:"Nota (opcional)",
+s3:"Pasajeros y contacto",s3s:"Para confirmar su reserva y recibirle.",pax:"Pasajeros",bags:"Maletas",bBig:"Maleta grande (bodega)",bMed:"Maleta mediana",bCab:"Equipaje de cabina",bMax:"Capacidad máxima: 4 maletas grandes, 2 medianas y 5 de cabina. ¿Más equipaje?",bQ:"Pida un presupuesto",kid:"Silla de bebé o alzador (gratis)",phN:"Juan García",phS:"Familia García",name:"Su nombre",sign:"Nombre en la tableta de bienvenida",signh:"Es el nombre que verá a la salida, en la tableta de su chófer.",phone:"Teléfono (WhatsApp)",email:"Correo",msg:"Nota (opcional)",
 s4:"Su reserva",tot:"Precio total",incl:"Incluido: espera y recibimiento con cartel, equipaje, Wi-Fi, cargadores, agua, silla infantil.",payNow:"Reservar y pagar",board:"Pagar a bordo",boards:"depósito de {a} hoy, resto de {b} a bordo",rtL:"Añada la vuelta: 10 % de descuento en ida y vuelta",rtS:"Su vuelta reservada a la vez, al mismo precio garantizado",rdate:"Fecha de la vuelta",rtime:"Hora de recogida de la vuelta",rfl:"Número de vuelo o tren de la vuelta",save:"Ahorra {x}",pol:"Cancelación gratuita hasta {h} horas antes de la recogida. Después, o si no se presenta, se debe el 75 % del precio ({a}): su chófer ha reservado este horario y ha rechazado otros trayectos.",okl:"Acepto las condiciones de reserva y cancelación.",okE:"Marque la casilla para aceptar las condiciones.",ret:"Vuelta",dep:"Depósito",bal:"Resto a bordo",sec:"Pago seguro con Qonto · tarjeta · Apple Pay",next:"Continuar",review:"Revisar",
 k:{sign:"Tableta",trip:"Trayecto",dir:"Sentido",when:"Fecha",fl:"Vuelo / tren",adr:"Dirección",pax:"Pasajeros",kid:"Silla infantil",name:"Nombre",phone:"Teléfono",email:"Correo",msg:"Nota",pay:"Pago",yes:"sí",online:"en línea",onboard:"a bordo"},
 pick:"Elija un trayecto",sending:"Enviando…",
@@ -298,7 +303,7 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>(
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const eur=n=>n.toLocaleString(L==="en"?"en-GB":L,{style:"currency",currency:"EUR",maximumFractionDigits:0});
 const P=()=>dir==="A"?sel.pA:sel.pB, arP=()=>Math.round((sel.pA+sel.pB)*0.9), tot=()=>sel?($("rt").checked?arP():P()):0, hrs=()=>sel.k==="rail"||sel.id==="par-dis"?24:48, pick=()=>!!sel&&dir==="A"&&sel.ap, dep=()=>Math.round(tot()*75)/100, eur2=n=>n.toLocaleString(L==="en"?"en-GB":L,{style:"currency",currency:"EUR",minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-let L="fr", step=1, sel=null, dir="A", n={pax:2,bags:2}, payMode="online", REF="";
+let L="fr", step=1, sel=null, dir="A", n={pax:2,big:2,med:0,cab:2}, payMode="online", REF="";
 try{const s=localStorage.getItem("mcv-lang"); if(T[s])L=s;}catch(e){}
 const qs=new URLSearchParams(location.search); if(T[qs.get("lang")])L=qs.get("lang");
 
@@ -311,7 +316,7 @@ function render(){
   `<a class="r other" href="../#devis"><span class="ic">${svg(I.star)}</span><span class="tx"><b>${esc(t.other)}</b><small>${esc(t.others)}</small></span><span class="pr">${esc(t.quote)} →</span></a>`;
  const DS=sel&&sel.k==="dis"?[["A",[t.disA[0],t.disA[1]+" · "+eur(sel.pA)]],["D",[t.disD[0],t.disD[1]+" · "+eur(sel.pB)]]]:[["A",t.dirA],["D",t.dirD]];
  $("dir").innerHTML=DS.map(([k,v])=>`<button type="button" data-d="${k}" aria-pressed="${dir===k}"><b>${esc(v[0])}</b><small>${esc(v[1])}</small></button>`).join("");
- dirUI(); bar(); if(step===4)recap(); try{localStorage.setItem("mcv-lang",L)}catch(e){}
+ dirUI(); bar(); bagHint(false); if(step===4)recap(); try{localStorage.setItem("mcv-lang",L)}catch(e){}
 }
 function dirUI(){
  const t=T[L], rail=sel&&sel.k==="rail";
@@ -344,7 +349,7 @@ function rows(){
  const t=T[L],k=t.k,r=[[k.trip,sel.n[L]],[k.dir,(sel.k==="dis"?(dir==="A"?t.disA:t.disD):(dir==="A"?t.dirA:t.dirD))[0]],[k.when,fmtDate()]];
  if(pick()&&$("fl").value.trim())r.push([k.fl,$("fl").value.trim().toUpperCase()]);
  if($("rt").checked){const [y,m,d]=$("d2").value.split("-"); r.push([t.ret,`${d}/${m}/${y} · ${$("t2").value}`+($("fl2").value.trim()?" · "+$("fl2").value.trim().toUpperCase():"")]);}
- r.push([k.adr,$("ad").value.trim()],[k.pax,n.pax+" · "+t.bags+" "+n.bags]);
+ r.push([k.adr,$("ad").value.trim()],[k.pax,n.pax],[t.bags,bagTxt()]);
  if($("kid").checked)r.push([k.kid,k.yes]);
  if(pick())r.push([k.sign,$("sg").value.trim().toUpperCase()]);
  r.push([k.name,$("nm").value.trim()],[k.phone,$("ph").value.trim()],[k.email,$("em").value.trim()]);
@@ -361,7 +366,10 @@ $("ok").addEventListener("change",()=>{$("ok").parentElement.style.color=""; $("
 $("rt").addEventListener("change",()=>{document.querySelectorAll(".rtf").forEach(e=>e.hidden=!$("rt").checked); bar();});
 $("d").addEventListener("change",()=>{$("d2").min=$("d").value;});
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.go)));
-document.querySelectorAll(".stp button").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k,max=k==="pax"?7:9; n[k]=Math.max(k==="pax"?1:0,Math.min(max,n[k]+ +b.dataset.v)); $(k).textContent=n[k]+(k==="bags"&&n[k]===9?"+":"");}));
+const MAXB={pax:7,big:4,med:2,cab:5};
+function bagTxt(){const t=T[L]; return [[n.big,t.bBig],[n.med,t.bMed],[n.cab,t.bCab]].filter(x=>x[0]).map(x=>x[0]+" × "+x[1]).join(", ")||"0";}
+function bagHint(over){ $("bagh").innerHTML=esc(T[L].bMax)+' <a href="../#devis">'+esc(T[L].bQ)+'</a>'; $("bagh").style.color=over?"#e8a39a":""; }
+document.querySelectorAll(".stp button").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k, v=n[k]+ +b.dataset.v; if(v>MAXB[k]){bagHint(true); if(navigator.vibrate)navigator.vibrate([20,40,20]); return;} n[k]=Math.max(k==="pax"?1:0,v); $(k).textContent=n[k]; bagHint(false);}));
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>i.classList.remove("err")));
 ["sg","nm"].forEach(id=>$(id).addEventListener("input",sgPrev));
 $("next").addEventListener("click",()=>{
@@ -380,7 +388,7 @@ async function send(mode){
  const data={_subject:`Réservation ${REF} · ${sel.n.fr}${$("rt").checked?" + RETOUR":""} · ${fmtDate()} · ${tot()} € · ${mode==="online"?"PAYÉ EN LIGNE":"ACOMPTE "+dep().toFixed(2)+" € + SOLDE À BORD"}`,_template:"table",_captcha:"false",
   _autoresponse:`${t.doneH} – MAXI CAB VIP\n\n${rows().map(([a,b])=>a+" : "+b).join("\n")}\n${t.tot} : ${eur(tot())}${mode==="board"?"\n"+t.dep+" : "+eur2(dep())+"\n"+t.bal+" : "+eur2(tot()-dep()):""}\n\n${t.pol.replace("{h}",hrs()).replace("{a}",eur2(dep()))}\nRéf. ${REF}\n\nWhatsApp : https://wa.me/33632989451`,
   "Référence":REF,"Trajet":sel.n.fr,"Prix total":tot()+" €","Aller-retour":$("rt").checked?"oui (-10 %)":"non","Retour":$("rt").checked?($("d2").value+" "+$("t2").value+" "+($("fl2").value.trim().toUpperCase()||"")):"-","Paiement":mode==="online"?"Total en ligne (lien Qonto)":"Acompte "+dep().toFixed(2)+" € en ligne + solde "+(tot()-dep()).toFixed(2)+" € à bord","Sens":sel.k==="dis"?(dir==="A"?"Aller vers Disneyland":"Retour de Disneyland"):(dir==="A"?"Arrivée (accueil pancarte)":"Départ"),"Date et heure":fmtDate(),
-  "Vol / train":$("fl").value.trim().toUpperCase()||"-","Adresse":$("ad").value.trim(),"Passagers":n.pax,"Bagages":n.bags,"Siège enfant":$("kid").checked?"oui":"non",
+  "Vol / train":$("fl").value.trim().toUpperCase()||"-","Adresse":$("ad").value.trim(),"Passagers":n.pax,"Bagages":bagTxt(),"Siège enfant":$("kid").checked?"oui":"non",
   "Nom":$("nm").value.trim(),"Nom sur la tablette":pick()?$("sg").value.trim().toUpperCase():"-","Téléphone":$("ph").value.trim(),email:$("em").value.trim(),"Précision":$("ms").value.trim()||"-","Langue":L.toUpperCase()};
  let ok=false;
  try{const ac=new AbortController(), to=setTimeout(()=>ac.abort(),15000); const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{signal:ac.signal,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)}); const j=await r.json().catch(()=>({})); clearTimeout(to); ok=r.ok&&String(j.success)!=="false";}catch(e){}
