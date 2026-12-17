@@ -73,13 +73,19 @@ a{color:inherit;text-decoration:none}
   try{var sv=localStorage.getItem("mcv-lang");if(sv)l=sv;}catch(e){}
   var sub={fr:"Bienvenue à bord",es:"Bienvenido a bordo",en:"MAXI CAB VIP"};var tap={fr:"Touchez pour entrer",es:"Toque para entrar",en:"Tap to enter"};
   document.getElementById("boardsub").textContent=sub[l]||sub.en;document.getElementById("tap").textContent="▲  "+(tap[l]||tap.en);
-  var intro=document.getElementById("intro");
+  var intro=document.getElementById("intro"), seen=false;
+  try{seen=sessionStorage.getItem("mcv-intro")==="1";sessionStorage.setItem("mcv-intro","1");}catch(e){}
+  if(seen||location.hash||/[?&](q|lang)=/.test(location.search)){intro.remove();return;}
   document.body.style.overflow="hidden";
-  document.getElementById("board").addEventListener("click",function(){
+  var gone=false;
+  function enter(){
+    if(gone)return; gone=true;
     intro.classList.add("go");
     setTimeout(function(){intro.classList.add("out");document.body.style.overflow="";},450);
     setTimeout(function(){intro.remove();},1500);
-  });
+  }
+  intro.addEventListener("click",enter);
+  setTimeout(enter,1800);
 })();
 </script>
 
@@ -273,7 +279,7 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
       <div class="f s4" id="sdw" hidden><span class="lb" data-t="lsd">Sens</span><div class="seg" id="sd"></div></div>
       <div class="f s2" id="lm" hidden><label for="fm" id="lml">Terminal</label><select id="fm"></select><p class="mp" id="mp"></p></div>
       <div class="f s2" id="fvw" hidden><label for="fv" id="fvl">Numéro de vol</label><input id="fv" autocapitalize="characters" placeholder="AF 1234"><p class="hint" id="fvh"></p></div>
-      <div class="f s2" id="ffw"><label for="ff" data-t="lf">Adresse de prise en charge</label><input id="ff" autocomplete="street-address" data-p="pf" list="adr"></div>
+      <div class="f s2" id="ffw"><label for="ff" data-t="lf">Adresse de prise en charge</label><input id="ff" autocomplete="street-address" data-p="pf" list="adr"><button type="button" class="lnk" id="ffb" hidden></button></div>
       <div class="f s2" id="ftw"><label for="ft" id="ftl">Destination</label><input id="ft" data-p="pt" list="adr"><datalist id="adr"></datalist></div>
       <div class="f h later" id="ld"><label for="fd" data-t="ld">Date</label><input id="fd" type="date"></div>
       <div class="f h later" id="lh"><label for="fh" data-t="lh">Heure</label><input id="fh" type="time"></div>
@@ -406,7 +412,7 @@ ee:"Réservation",eh:"Simple comme un message",qe:"Questions fréquentes",qh:"To
 ce:"Contact",ch:"Une question ? Écrivez-nous",cl:"Réponse rapide sur WhatsApp, de jour comme de nuit.",cz:"Paris, Île-de-France, toute la France et l'Europe.",
 ml:"Mentions légales",m1:"Éditeur et directeur de la publication",m2:"entreprise individuelle",m3:"Contact",m4:"Hébergement",m6:"Directeur de la publication",m7:"Activité réglementée (taxi parisien), autorisation délivrée par",m5:"Ce site ne dépose aucun cookie de suivi. Seuls votre langue et, si vous le choisissez, vos informations de réservation sont mémorisés, uniquement sur votre appareil : ils ne nous sont jamais transmis en dehors de votre message WhatsApp.",close:"Fermer",
 hello:"Bonjour MAXI CAB VIP, je souhaite un devis.",free:"Bonjour MAXI CAB VIP, j'aimerais un renseignement.",
-lm:"Terminal ou gare",mpl:"Point de rencontre",k:{mp:"Point de rencontre",place:"Terminal / gare",svc:"Service",dir:"Sens",pk:"Prise en charge",fl:"Vol / train",from:"Adresse de prise en charge",to:"Destination",when:"Quand",pax:"Passagers",bags:"Bagages",child:"Siège enfant",yes:"oui",name:"Nom",on:"le",at:"à"}},
+own:"✎ Autre lieu : j'écris mon adresse de prise en charge",ownB:"← Choisir un terminal ou une gare dans la liste",pfO:"Ex. : un hôtel près de l'aéroport, ou l'adresse où vous êtes",lm:"Terminal ou gare",mpl:"Point de rencontre",k:{mp:"Point de rencontre",place:"Terminal / gare",svc:"Service",dir:"Sens",pk:"Prise en charge",fl:"Vol / train",from:"Adresse de prise en charge",to:"Destination",when:"Quand",pax:"Passagers",bags:"Bagages",child:"Siège enfant",yes:"oui",name:"Nom",on:"le",at:"à"}},
 en:{n1:"Services",n2:"Vehicle",n3:"Booking",n4:"FAQ",n5:"Contact",n6:"Reviews",book:"Book",t0:"★ 4.99/5 · 101 customer reviews",ae:"Customer reviews",ah:"Our customers say it better than we do",as1:"101 customer ratings over the last 12 months",as2:"25 out of 26 ratings at 5 stars",as3:"in the last 90 days",an:"Ratings and comments left by customers at the end of their ride with our chauffeur, on the app of a Paris taxi booking company. Figures as of 11 December 2026. Comments are shown exactly as written, in their original language.",
 eye:"VIP taxi · Paris & Île-de-France",h1:"Your private chauffeur in Paris",hp:"A 7-seat Mercedes V-Class for airport and station transfers, sightseeing and long-distance trips. Free quote on WhatsApp, 24/7.",
 b0:"Book online",b1:"Get a quote",b2:"Our services",t1:"Official taxi · dedicated lanes",t2:"Real-time flight tracking",t3:"Available 24/7",t5:"Secure payment · card · cash",t4:"Français · English · Español",
@@ -418,7 +424,7 @@ ee:"Booking",eh:"As easy as sending a message",qe:"FAQ",qh:"Everything you need 
 ce:"Contact",ch:"Any questions? Message us",cl:"Quick replies on WhatsApp, day and night.",cz:"Paris, Île-de-France, all of France and Europe.",
 ml:"Legal notice",m1:"Publisher and publication director",m2:"sole proprietorship",m3:"Contact",m4:"Hosting",m6:"Publication director",m7:"Regulated activity (Paris taxi), licence issued by",m5:"This site uses no tracking cookies. Only your language and, if you choose, your booking details are stored, and only on your device: they never reach us except in your WhatsApp message.",close:"Close",
 hello:"Hello MAXI CAB VIP, I'd like a quote.",free:"Hello MAXI CAB VIP, I have a question.",
-lm:"Terminal or station",mpl:"Meeting point",k:{mp:"Meeting point",place:"Terminal / station",svc:"Service",dir:"Direction",pk:"Pick-up",fl:"Flight / train",from:"Pick-up address",to:"Destination",when:"When",pax:"Passengers",bags:"Luggage",child:"Child seat",yes:"yes",name:"Name",on:"on",at:"at"}},
+own:"✎ Somewhere else: I'll type my pick-up address",ownB:"← Choose a terminal or station from the list",pfO:"E.g. a hotel near the airport, or where you are now",lm:"Terminal or station",mpl:"Meeting point",k:{mp:"Meeting point",place:"Terminal / station",svc:"Service",dir:"Direction",pk:"Pick-up",fl:"Flight / train",from:"Pick-up address",to:"Destination",when:"When",pax:"Passengers",bags:"Luggage",child:"Child seat",yes:"yes",name:"Name",on:"on",at:"at"}},
 es:{n1:"Servicios",n2:"Vehículo",n3:"Reserva",n4:"Preguntas",n5:"Contacto",n6:"Opiniones",book:"Reservar",t0:"★ 4,99/5 · 101 opiniones de clientes",ae:"Opiniones de clientes",ah:"Nuestros clientes lo dicen mejor que nosotros",as1:"101 valoraciones de clientes en los últimos 12 meses",as2:"25 de 26 valoraciones con 5 estrellas",as3:"en los últimos 90 días",an:"Valoraciones y comentarios dejados por clientes al final de su trayecto con nuestro chófer, en la aplicación de una central de reservas de taxis de París. Cifras a 11 de diciembre de 2026. Comentarios reproducidos tal como se escribieron, en su idioma original.",
 eye:"Taxi VIP · París e Île-de-France",h1:"Su chófer privado en París",hp:"Mercedes Clase V de 7 plazas para traslados a aeropuertos y estaciones, visitas turísticas y viajes de larga distancia. Presupuesto gratuito por WhatsApp, 24 h.",
 b0:"Reservar en línea",b1:"Pedir presupuesto",b2:"Nuestros servicios",t1:"Taxi oficial · carriles dedicados",t2:"Seguimiento de vuelos en tiempo real",t3:"Disponible 24 h, 7 días",t5:"Pago seguro · tarjeta · efectivo",t4:"Français · English · Español",
@@ -430,7 +436,7 @@ ee:"Reserva",eh:"Tan fácil como enviar un mensaje",qe:"Preguntas frecuentes",qh
 ce:"Contacto",ch:"¿Alguna pregunta? Escríbanos",cl:"Respuesta rápida por WhatsApp, de día y de noche.",cz:"París, Île-de-France, toda Francia y Europa.",
 ml:"Aviso legal",m1:"Editor y director de la publicación",m2:"empresa individual",m3:"Contacto",m4:"Alojamiento",m6:"Director de la publicación",m7:"Actividad regulada (taxi de París), licencia expedida por",m5:"Este sitio no utiliza cookies de seguimiento. Solo se guardan su idioma y, si usted lo elige, sus datos de reserva, únicamente en su dispositivo: nunca nos llegan salvo en su mensaje de WhatsApp.",close:"Cerrar",
 hello:"Hola MAXI CAB VIP, quisiera un presupuesto.",free:"Hola MAXI CAB VIP, quisiera hacer una consulta.",
-lm:"Terminal o estación",mpl:"Punto de encuentro",k:{mp:"Punto de encuentro",place:"Terminal / estación",svc:"Servicio",dir:"Sentido",pk:"Recogida",fl:"Vuelo / tren",from:"Dirección de recogida",to:"Destino",when:"Cuándo",pax:"Pasajeros",bags:"Maletas",child:"Silla infantil",yes:"sí",name:"Nombre",on:"el",at:"a las"}}
+own:"✎ Otro lugar: escribo mi dirección de recogida",ownB:"← Elegir una terminal o estación de la lista",pfO:"Ej.: un hotel cerca del aeropuerto, o donde se encuentra",lm:"Terminal o estación",mpl:"Punto de encuentro",k:{mp:"Punto de encuentro",place:"Terminal / estación",svc:"Servicio",dir:"Sentido",pk:"Recogida",fl:"Vuelo / tren",from:"Dirección de recogida",to:"Destino",when:"Cuándo",pax:"Pasajeros",bags:"Maletas",child:"Silla infantil",yes:"sí",name:"Nombre",on:"el",at:"a las"}}
 };
 
 const S = [
@@ -521,21 +527,25 @@ const hasPts=()=>PTS.some(p=>p.s===+$("fs").value);
 const isArr=()=>hasPts()&&curD==="A";
 function pts(){
   const t=T[cur], sv=+$("fs").value, list=PTS.map((p,i)=>[p,i]).filter(x=>x[0].s===sv), keep=$("fm").value, has=list.length>0, arr=has&&curD==="A", rail=sv===2;
-  $("lm").hidden=$("sdw").hidden=!has;
-  $("ffw").hidden=arr; $("ftw").hidden=has&&!arr; $("fvw").hidden=!arr;
+  $("sdw").hidden=!has;
   $("ftl").textContent=arr?t.ltA:t.lt;
   $("ft").placeholder=OPTD.includes(sv)?t.opt:t.pt;
-  if(!has){$("mp").textContent="";return;}
+  $("ff").placeholder=t.pf; $("ffb").hidden=true;
+  if(!has){$("lm").hidden=true; $("ffw").hidden=$("ftw").hidden=false; $("fvw").hidden=true; $("mp").textContent="";return;}
   $("sd").innerHTML=DIRS[rail?"rail":"air"][cur].map((d,i)=>{const k=i?"D":"A";return `<button type="button" data-d="${k}" aria-pressed="${k===curD}">${esc(d[0])}<small>${esc(d[1])}</small></button>`;}).join("");
   $("lml").textContent=PLB[sv][cur][arr?0:1];
   $("fvl").textContent=rail?t.flR:t.flA; $("fv").placeholder=rail?"TGV 6201":"AF 1234";
   $("fvh").textContent=t.flh.replace("{x}",t.flx[rail?1:0]);
-  $("fm").innerHTML=list.map(([p,i])=>`<option value="${i}">${esc(p.n[cur])}</option>`).join("");
-  if(keep&&list.some(x=>String(x[1])===keep))$("fm").value=keep;
+  $("fm").innerHTML=list.map(([p,i])=>`<option value="${i}">${esc(p.n[cur])}</option>`).join("")+(arr?`<option value="own">${esc(t.own)}</option>`:"");
+  if(keep&&[...$("fm").options].some(o=>o.value===keep))$("fm").value=keep;
+  const own=arr&&$("fm").value==="own";
+  $("lm").hidden=own; $("ffw").hidden=arr&&!own; $("ftw").hidden=!arr; $("fvw").hidden=!arr||own;
+  if(own){ $("ffb").hidden=false; $("ffb").textContent=t.ownB; $("ff").placeholder=t.pfO; $("mp").textContent=""; return; }
   const p=PTS[+$("fm").value];
   $("mp").hidden=!arr;
   $("mp").innerHTML=`<b>${esc(t.mpl)}</b>${cur==="fr"?" : ":": "}${esc(meet(p)[cur])}`;
 }
+const isOwn=()=>isArr()&&$("fm").value==="own";
 let cur = "fr", curW = 0;
 const $ = id => document.getElementById(id);
 const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -567,7 +577,8 @@ function render(l){
 }
 
 $("fs").addEventListener("change", () => { RET = false; pts(); });
-$("fm").addEventListener("change", pts);
+$("fm").addEventListener("change", () => { pts(); if (isOwn()) $("ff").focus(); });
+$("ffb").addEventListener("click", () => { $("fm").selectedIndex = 0; pts(); $("fm").focus(); });
 $("sd").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (b) { curD = b.dataset.d; pts(); } });
 $("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { curW = +b.dataset.w; seg(); pts(); } });
 $("cards").addEventListener("click", e => {
@@ -577,7 +588,7 @@ $("cards").addEventListener("click", e => {
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   const t = T[cur], k = t.k, sv = +$("fs").value, has = hasPts(), arr = isArr(), need = [];
-  if (arr) { need.push($("ft")); if (curW === 1) need.push($("fv")); }
+  if (arr) { need.push($("ft")); if (isOwn()) need.push($("ff")); else if (curW === 1) need.push($("fv")); }
   else { need.push($("ff")); if (!has && !OPTD.includes(sv)) need.push($("ft")); }
   if (curW === 1) need.push($("fd"), $("fh"));
   let bad = null;
@@ -587,8 +598,9 @@ $("form").addEventListener("submit", e => {
   if (curW === 1) { const [y,m,d] = $("fd").value.split("-"); when = k.on + " " + d + "/" + m + "/" + y + " " + k.at + " " + $("fh").value; }
   const sp = cur === "fr" ? " : " : ": ";
   const lines = [t.hello, k.svc + sp + S[sv][cur][0]];
-  if (has) { const p = PTS[+$("fm").value]; lines.push(k.dir + sp + DIRS[sv === 2 ? "rail" : "air"][cur][arr ? 0 : 1][0]);
-    if (arr) { lines.push(k.pk + sp + p.n[cur], k.mp + sp + meet(p)[cur]); if ($("fv").value.trim()) lines.push((sv === 2 ? t.flR : t.flA) + sp + $("fv").value.trim().toUpperCase()); lines.push(t.ltA + sp + $("ft").value.trim()); }
+  if (has) { const p = PTS[+$("fm").value] || PTS[0]; lines.push(k.dir + sp + DIRS[sv === 2 ? "rail" : "air"][cur][arr ? 0 : 1][0]);
+    if (arr && isOwn()) lines.push(k.from + sp + $("ff").value.trim(), t.ltA + sp + $("ft").value.trim());
+    else if (arr) { lines.push(k.pk + sp + p.n[cur], k.mp + sp + meet(p)[cur]); if ($("fv").value.trim()) lines.push((sv === 2 ? t.flR : t.flA) + sp + $("fv").value.trim().toUpperCase()); lines.push(t.ltA + sp + $("ft").value.trim()); }
     else lines.push(k.from + sp + $("ff").value.trim(), k.to + sp + p.n[cur]); }
   else { lines.push(k.from + sp + $("ff").value.trim()); if ($("ft").value.trim()) lines.push(k.to + sp + $("ft").value.trim()); }
   lines.push(k.when + sp + when, k.pax + sp + $("fp").value + " · " + k.bags + sp + $("fb").value);
