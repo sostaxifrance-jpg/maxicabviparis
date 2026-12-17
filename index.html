@@ -143,6 +143,7 @@ section{padding:72px 0}
 .f input,.f select{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:#0e0d0f;color:var(--ink);font:16px Jost,sans-serif;padding:0 14px}
 .f input:focus,.f select:focus{border-color:var(--gold);outline:none}
 .f input.err{border-color:#e07b6a}
+.form{position:relative;isolation:isolate;overflow:hidden}.fbg{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit}.fbg i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .9s ease}.fbg i.on{opacity:.34}.fbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,19,.55),rgba(18,17,19,.88) 45%,rgba(18,17,19,.96))}
 .chips[hidden]{display:none}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{border:1px solid var(--line);background:#0e0d0f;color:var(--ink);border-radius:999px;padding:7px 13px;font:500 13px Jost,sans-serif;cursor:pointer}.chip[aria-pressed=true]{border-color:var(--gold);background:rgba(214,180,106,.12);color:var(--gold2)}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .seg button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:#0e0d0f;color:var(--ink);font:500 14px/1.2 Jost,sans-serif;cursor:pointer;padding:6px 8px}
@@ -273,6 +274,7 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
 
 <div class="wrap book" id="devis">
   <form class="form rv" id="form" novalidate>
+    <div class="fbg" aria-hidden="true"><i></i><i></i></div>
     <h2 data-t="fh">Demande de devis</h2>
     <p class="lead" data-t="fl">Remplissez en 30 secondes : votre demande part sur WhatsApp, vous recevez le prix avant le départ.</p>
     <div class="fg">
@@ -454,6 +456,9 @@ const KD={fr:["City Tour Paris","Longue distance","Europe","Salon professionnel"
 const DCH=["Disneyland Paris","Parc Astérix","La Vallée Village","Galeries Lafayette"];
 let curK=-1;
 const SV=p=>p.s===2?1:0;
+const FBG=["aeroports","gares","parcs","dispo","mesure"]; let fbgCur="",fbgI=0;
+function updFbg(){ const sv=+$("fs").value; let k=FBG[sv]||""; if(sv===0){ const p=PTS[+$("fm").value]; if(p&&p.s===1)k="bourget"; }
+ if(k===fbgCur)return; fbgCur=k; const L2=document.querySelectorAll(".fbg i"); L2[fbgI].classList.remove("on"); fbgI^=1; L2[fbgI].style.backgroundImage=`url(img/${k}.jpg)`; L2[fbgI].classList.add("on"); }
 
 const IC = {
  taxi:'<path d="M6 10l2-5h8l2 5"/><rect x="4" y="10" width="16" height="7" rx="2"/><path d="M7 17v2M17 17v2M9 3h6"/>',
@@ -530,6 +535,7 @@ const PLB={0:{fr:["Aéroport et terminal d'arrivée","Aéroport et terminal de d
 const hasPts=()=>PTS.some(p=>SV(p)===+$("fs").value);
 const isArr=()=>hasPts()&&curD==="A";
 function pts(){
+  try{ setTimeout(updFbg,0); }catch(e){}
   const t=T[cur], sv=+$("fs").value, list=PTS.map((p,i)=>[p,i]).filter(x=>SV(x[0])===sv), keep=$("fm").value, has=list.length>0, arr=has&&curD==="A", rail=sv===1;
   $("sdw").hidden=!has;
   $("kdw").hidden=sv!==4; $("kd").innerHTML=KD[cur].map((x,i)=>`<button type="button" class="chip" data-k="${i}" aria-pressed="${i===curK}">${esc(x)}</button>`).join("");
