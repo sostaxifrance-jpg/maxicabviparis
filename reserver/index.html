@@ -46,6 +46,8 @@ h1{font:400 clamp(30px,8vw,44px)/1.1 Marcellus,serif;margin:8px 0 8px;background
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 h2{font:400 22px Marcellus,serif;margin:0 0 4px;color:var(--gold2)}
 .sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.r.other,.r.other *{text-decoration:none;color:inherit}.r.other .tx small{color:var(--mute)}.r.other .pr{color:var(--gold2)}
+.gback{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--gold2);font:500 14px Jost,sans-serif;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
 .routes{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:620px){.routes{grid-template-columns:1fr 1fr}}
 .r{position:relative;display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));border-radius:16px;padding:14px;cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -261,8 +263,29 @@ const I={
  jet:'<path d="M3 13l18-6-4 6 4 6-18-6z"/><path d="M9 13h6"/>',
  train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
  star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'};
 const HL={2:["01a283d1-f81e-7cd2-b6f1-9d5d0c5ec6fc?resource_id=01a283d1-f81f-797a-97e3-83856b8938bd","01a283d2-078c-712d-ad9f-639af2338dc7?resource_id=01a283d2-078d-70e7-8650-b3c915a5fce5"],3:["01a283d1-f957-7bf4-a3d6-06dbad421d54?resource_id=01a283d1-f958-77ca-aef3-46d08426fe1b","01a283d2-089f-7f1b-a022-464c4be2b487?resource_id=01a283d2-08a0-7dc1-843d-8edb5327b199"],4:["01a283d1-fb80-7872-8d5b-ecbbb066b8f4?resource_id=01a283d1-fb81-739d-8736-61cd07f9f7a9","01a283d2-09d0-7889-bdbc-e2ddd2b98dc7?resource_id=01a283d2-09d1-7a70-9aa8-8def3f08a934"],5:["01a283d1-fcc2-7cb7-8f88-d37f323768ff?resource_id=01a283d1-fcc3-77ac-9629-60c095eb8b0b","01a283d2-0b02-72ed-927d-f856f692448b?resource_id=01a283d2-0b02-7dc2-9421-7e3358f3a6bd"],6:["01a283d1-fdf9-7cfa-b232-0de239821cd9?resource_id=01a283d1-fdfa-7955-ac67-884828b52178","01a283d2-0c37-7b80-8a3d-a7f85ebbeab3?resource_id=01a283d2-0c38-77cd-9d24-3d5193a2166c"],7:["01a283d1-ff79-7293-86bc-468ecfeb9c48?resource_id=01a283d1-ff79-7f2f-8166-cdb71aa1ba01","01a283d2-0d6e-7334-a69c-01cfa24c45d7?resource_id=01a283d2-0d6e-7ee6-8f7b-9743d0e4f998"],8:["01a283d2-00b2-7f01-a95c-c3f04c52747e?resource_id=01a283d2-00b4-73f3-a091-f884ef43a875","01a283d2-0ea5-7bc0-8423-f2204f4f838d?resource_id=01a283d2-0ea6-7c4c-b73d-a26dd1680743"],9:["01a283d2-01f2-7515-819e-69ae55a57f76?resource_id=01a283d2-01f3-7235-893a-448583537d76","01a283d2-0fcc-7ee3-8fc8-fe3534d6b24e?resource_id=01a283d2-0fce-7385-84c1-f717cb942dbc"],10:["01a283d2-03c4-760f-bf8f-2e08be7b74dd?resource_id=01a283d2-03c5-72c9-8afb-0bb2c37db2f0","01a283d2-11cb-7aeb-813a-847394393c0c?resource_id=01a283d2-11cc-76c9-ba90-8d0f833c756a"],11:["01a283d2-050e-76c1-8563-00e0cb89b934?resource_id=01a283d2-050f-729c-bb2b-60888b02da7e","01a283d2-12f1-7cc9-b274-1eac20228ecd?resource_id=01a283d2-12f2-7779-98f6-49d1b7e37804"],12:["01a283d2-064c-7bac-9296-dd46d116c483?resource_id=01a283d2-064d-7747-9e28-ddee4e33092b","01a283d2-1412-743b-83c1-800b2193c108?resource_id=01a283d2-1413-7482-ae50-927866f61e61"]};
+const G=[
+ {g:"air",ic:"plane",ids:["cdg-rd","cdg-rg","ory-rd","ory-rg","lbg","bva","cdg-dis","ory-dis"],q:"aeroports",n:{fr:"Aéroports",en:"Airports",es:"Aeropuertos"},s:{fr:"Roissy CDG, Orly, Le Bourget, Beauvais",en:"Roissy CDG, Orly, Le Bourget, Beauvais",es:"Roissy CDG, Orly, Le Bourget, Beauvais"},x:{fr:"Autre aéroport, banlieue ou province",en:"Other airport, suburbs or elsewhere in France",es:"Otro aeropuerto, afueras u otra ciudad"}},
+ {g:"rail",ic:"train",ids:["gare"],n:{fr:"Gares",en:"Train stations",es:"Estaciones"},s:{fr:"Toutes les gares parisiennes",en:"All Paris stations",es:"Todas las estaciones de París"}},
+ {g:"dis",ic:"star",ids:["par-dis","cdg-dis","ory-dis"],q:"parcs",n:{fr:"Parcs d'attractions & shopping",en:"Theme parks & shopping",es:"Parques temáticos y compras"},s:{fr:"Disneyland Paris, Parc Astérix, La Vallée Village",en:"Disneyland Paris, Parc Astérix, La Vallée Village",es:"Disneyland Paris, Parc Astérix, La Vallée Village"},x:{fr:"Parc Astérix, La Vallée Village, Galeries Lafayette…",en:"Parc Astérix, La Vallée Village, Galeries Lafayette…",es:"Parc Astérix, La Vallée Village, Galeries Lafayette…"}},
+ {g:"hour",ic:"clock",ids:["dispo"],n:{fr:"Mise à disposition",en:"Hourly chauffeur service",es:"Chófer por horas"},s:{fr:"Votre chauffeur à l'heure · 2 heures minimum",en:"Your chauffeur by the hour · 2 hours minimum",es:"Su chófer por horas · mínimo 2 horas"}},
+ {g:"mesure",ic:"pen",href:"../?s=mesure#devis",n:{fr:"Sur mesure",en:"Bespoke service",es:"A medida"},s:{fr:"City Tour, longue distance, Europe, salons, mariages",en:"City Tour, long distance, Europe, trade fairs, weddings",es:"Tour por París, larga distancia, Europa, ferias, bodas"}}];
+let curG=null;
+const ALL={fr:"← Tous les services",en:"← All services",es:"← Todos los servicios"}, FROM={fr:"dès ",en:"from ",es:"desde "};
+function rTile(r){ return `<button type="button" class="r" data-id="${r.id}" aria-pressed="${sel&&sel.id===r.id}"><span class="ic">${svg(I[r.ic])}</span><span class="tx"><b>${esc(r.n[L])}</b><small>${esc(r.s[L])}</small></span><span class="pr">${r.k==="hour"?eur(r.ph)+"/h":r.pA===r.pB?eur(r.pA):FROM[L]+eur(Math.min(r.pA,r.pB))}</span></button>`; }
+function routesUI(){
+ const t=T[L], grp=G.find(x=>x.g===curG);
+ if(!grp){
+  $("routes").innerHTML=G.map(x=>{ const rs=(x.ids||[]).map(id=>R.find(r=>r.id===id)), pr=x.g==="hour"?eur(rs[0].ph)+"/h":rs.length?(()=>{const v=rs.flatMap(r=>[r.pA,r.pB]),lo=Math.min(...v);return (Math.max(...v)>lo?FROM[L]:"")+eur(lo);})():esc(t.quote);
+   const inner=`<span class="ic">${svg(I[x.ic])}</span><span class="tx"><b>${esc(x.n[L])}</b><small>${esc(x.s[L])}</small></span><span class="pr">${pr}${x.href?" →":""}</span>`;
+   return x.href?`<a class="r other" href="${x.href}">${inner}</a>`:`<button type="button" class="r" data-g="${x.g}" aria-pressed="${!!sel&&(x.ids||[]).includes(sel.id)}">${inner}</button>`; }).join("");
+  return;
+ }
+ $("routes").innerHTML=`<button type="button" class="gback" data-back="1">${esc(ALL[L])}</button>`+grp.ids.map(id=>rTile(R.find(r=>r.id===id))).join("")+
+  (grp.x?`<a class="r other" href="../?s=${grp.q}#devis"><span class="ic">${svg(I.pen)}</span><span class="tx"><b>${esc(grp.x[L])}</b><small>${esc(t.quote)}</small></span><span class="pr">→</span></a>`:"");
+}
 const R=[
  {id:"cdg-rd",a:"01a283bb-512b-76bd-9426-9f58af8a3ff0?resource_id=01a283bb-512c-7acf-8ce2-82b2cdd8fe13",ar:"01a283bb-599c-71d7-b562-b76972d2b083?resource_id=01a283bb-599d-7440-ac75-f2d1a41e79c5",ara:"01a283bb-61c2-773e-86e3-63cac523f8ae?resource_id=01a283bb-61c3-7a78-94b7-88908914e992",ic:"plane",k:"air",p:110,q:"01a283ae-12d6-753e-84f8-202b7f990b96?resource_id=01a283ae-12d7-771d-a074-6fc17b9e1a3b",n:{fr:"Roissy CDG ⇄ Paris rive droite",en:"Roissy CDG ⇄ Paris Right Bank",es:"Roissy CDG ⇄ París orilla derecha"},s:{fr:"Tous terminaux · arr. 1 à 4, 8 à 12, 16 à 20",en:"All terminals · arr. 1–4, 8–12, 16–20",es:"Todas las terminales · distr. 1–4, 8–12, 16–20"}},
  {id:"cdg-rg",a:"01a283bb-526b-760e-ae4d-9bb78ef9086f?resource_id=01a283bb-526c-7803-b0f8-fab00419743b",ar:"01a283bb-5ac3-7520-88fb-26e977fda6de?resource_id=01a283bb-5ac4-78a2-a985-4ab79397db52",ara:"01a283bb-6305-75cd-a494-a2add3e3f2d3?resource_id=01a283bb-6306-7717-bd4e-b47ce1b33c74",ic:"plane",k:"air",p:125,q:"01a283ae-151a-7ad7-86f2-7e2bf21b9ed4?resource_id=01a283ae-151b-7d36-bf06-9e2a1c1df286",n:{fr:"Roissy CDG ⇄ Paris rive gauche",en:"Roissy CDG ⇄ Paris Left Bank",es:"Roissy CDG ⇄ París orilla izquierda"},s:{fr:"Tous terminaux · arr. 5, 6, 7, 13, 14, 15",en:"All terminals · arr. 5, 6, 7, 13, 14, 15",es:"Todas las terminales · distr. 5, 6, 7, 13, 14, 15"}},
@@ -331,8 +354,7 @@ function render(){
  document.querySelectorAll("[data-t]").forEach(e=>{if(typeof t[e.dataset.t]==="string")e.textContent=t[e.dataset.t];});
  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
  $("perks").innerHTML=t.perks.map(p=>`<li>${esc(p)}</li>`).join("");
- $("routes").innerHTML=R.map(r=>`<button type="button" class="r" data-id="${r.id}" aria-pressed="${sel&&sel.id===r.id}"><span class="ic">${svg(I[r.ic])}</span><span class="tx"><b>${esc(r.n[L])}</b><small>${esc(r.s[L])}</small></span><span class="pr">${r.k==="hour"?eur(r.ph)+(L==="en"?"/h":"/h"):r.pA===r.pB?eur(r.pA):(L==="en"?"from ":L==="es"?"desde ":"dès ")+eur(Math.min(r.pA,r.pB))}</span></button>`).join("")+
-  `<a class="r other" href="../#devis"><span class="ic">${svg(I.star)}</span><span class="tx"><b>${esc(t.other)}</b><small>${esc(t.others)}</small></span><span class="pr">${esc(t.quote)} →</span></a>`;
+ routesUI();
  const DS=sel&&sel.k==="dis"?[["A",[t.disA[0],t.disA[1]+" · "+eur(sel.pA)]],["D",[t.disD[0],t.disD[1]+" · "+eur(sel.pB)]]]:[["A",t.dirA],["D",t.dirD]];
  $("dir").innerHTML=DS.map(([k,v])=>`<button type="button" data-d="${k}" aria-pressed="${dir===k}"><b>${esc(v[0])}</b><small>${esc(v[1])}</small></button>`).join("");
  dirUI(); bar(); bagHint(false); if(step===4)recap(); try{localStorage.setItem("mcv-lang",L)}catch(e){}
@@ -395,7 +417,7 @@ function rows(){
 function recap(){ const t=T[L]; $("rc").innerHTML=rows().map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")+($("rt").checked?`<dt></dt><dd class="save">${esc(t.save.replace("{x}",eur(sel.pA+sel.pB-tot())))}</dd>`:"");
  $("tot").textContent=eur(tot()); $("pol").textContent=t.pol.replace("{h}",hrs()).replace("{a}",eur2(dep()))+(sel.k==="hour"?" "+t.hrPol:""); $("okl").textContent=t.okl; bar(); }
 
-$("routes").addEventListener("click",e=>{const b=e.target.closest("button[data-id]"); if(!b)return; sel=R.find(r=>r.id===b.dataset.id);
+$("routes").addEventListener("click",e=>{ if(e.target.closest("[data-back]")){curG=null; routesUI(); return;} const gb=e.target.closest("button[data-g]"); if(gb){ const x=G.find(y=>y.g===gb.dataset.g); if(x.ids.length===1){sel=R.find(r=>r.id===x.ids[0]); curG=null; render(); setTimeout(()=>go(2),200);} else {curG=x.g; routesUI(); document.querySelector(".prog").scrollIntoView({behavior:"smooth"});} return; } const b=e.target.closest("button[data-id]"); if(!b)return; sel=R.find(r=>r.id===b.dataset.id);
  document.querySelectorAll(".r[data-id]").forEach(x=>x.setAttribute("aria-pressed",x===b)); if(navigator.vibrate)navigator.vibrate(12); render(); setTimeout(()=>go(2),260);});
 $("dir").addEventListener("click",e=>{const b=e.target.closest("button[data-d]"); if(!b)return; dir=b.dataset.d; document.querySelectorAll("#dir button").forEach(x=>x.setAttribute("aria-pressed",x===b)); dirUI(); bar();});
 $("ok").addEventListener("change",()=>{$("ok").parentElement.style.color=""; $("okl").textContent=T[L].okl;});
@@ -468,6 +490,8 @@ function confetti(){
 }
 
 const pre=qs.get("trajet"); if(pre){sel=R.find(r=>r.id===pre)||null;}
+const QG={aeroports:"air",aeroport:"air",gares:"rail",gare:"rail",parcs:"dis",shopping:"dis",dispo:"hour"}, sq=qs.get("service")||qs.get("s");
+if(!sel&&sq&&QG[sq]){ const x=G.find(y=>y.g===QG[sq]); if(x.ids.length===1)sel=R.find(r=>r.id===x.ids[0]); else curG=x.g; }
 render(); if(sel)go(2);
 </script>
 </body>
