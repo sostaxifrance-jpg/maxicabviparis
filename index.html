@@ -246,6 +246,7 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
 .fab svg{width:30px;height:30px;color:#fff}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
+@media(max-width:599px){.hero .acts{display:grid;grid-template-columns:1fr;gap:10px}.hero .acts .btn{width:100%}.hero .acts .wa{display:none}.trust{margin-top:22px}.trust li:nth-child(n+4){display:none}}
 </style>
 
 <header class="bar">
@@ -267,7 +268,7 @@ dialog p{color:var(--mute);font-size:14px;margin:0 0 10px}
     <div class="eyebrow" data-t="eye">Taxi VIP · Paris & Île-de-France</div>
     <h1 data-t="h1">Votre chauffeur privé à Paris</h1>
     <p data-t="hp">Mercedes Classe V 7 places pour vos transferts aéroports et gares, vos visites et vos longues distances. Devis gratuit sur WhatsApp, 24h/24.</p>
-    <div class="acts"><a class="btn gold" href="reserver/" data-t="b0">Réserver en ligne</a><a class="btn line" href="#devis" data-t="b1">Demander un devis</a><a class="btn line" href="#services" data-t="b2">Nos services</a></div>
+    <div class="acts"><a class="btn gold" href="reserver/" data-t="b0">Réserver en ligne</a><a class="btn line" id="hret" href="reserver/?sens=retour" data-t="b1">Réserver mon retour</a><a class="btn line" id="hsav" href="carte/votre-chauffeur-fr.vcf" data-t="b2">Enregistrer votre chauffeur</a><a class="btn wa" id="hwa" href="https://wa.me/33632989451" target="_blank" rel="noopener">WhatsApp</a></div>
     <ul class="trust"><li data-t="t0">★ 4,99/5 · 101 avis clients</li><li data-t="t1">Taxi officiel · voies dédiées</li><li data-t="t2">Suivi des vols en temps réel</li><li data-t="t3">Disponible 24h/24, 7j/7</li><li data-t="t5">Paiement sécurisé · carte · espèces</li><li data-t="t4">Français · English · Español</li></ul>
   </div>
 </div>
@@ -409,7 +410,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const T = {
 fr:{n1:"Services",n2:"Véhicule",n3:"Réservation",n4:"Questions",n5:"Contact",n6:"Avis",book:"Réserver",t0:"★ 4,99/5 · 101 avis clients",ae:"Avis clients",ah:"Nos clients en parlent mieux que nous",as1:"101 notes de clients sur les 12 derniers mois",as2:"25 notes sur 26 à 5 étoiles",as3:"ces 90 derniers jours",an:"Notes et commentaires laissés par des clients à la fin de leur course avec notre chauffeur, sur l'application d'une centrale de réservation de taxis parisiens. Statistiques au 11 décembre 2026. Commentaires reproduits tels qu'ils ont été écrits, dans leur langue d'origine.",
 eye:"Taxi VIP · Paris & Île-de-France",h1:"Votre chauffeur privé à Paris",hp:"Mercedes Classe V 7 places pour vos transferts aéroports et gares, vos visites et vos longues distances. Devis gratuit sur WhatsApp, 24h/24.",
-b0:"Réserver en ligne",b1:"Demander un devis",b2:"Nos services",t1:"Taxi officiel · voies dédiées",t2:"Suivi des vols en temps réel",t3:"Disponible 24h/24, 7j/7",t5:"Paiement sécurisé · carte · espèces",t4:"Français · English · Español",
+b0:"Réserver en ligne",b1:"Réserver mon retour",b2:"Enregistrer votre chauffeur",t1:"Taxi officiel · voies dédiées",t2:"Suivi des vols en temps réel",t3:"Disponible 24h/24, 7j/7",t5:"Paiement sécurisé · carte · espèces",t4:"Français · English · Español",
 fh:"Demande de devis",fl:"Remplissez en 30 secondes : votre demande part sur WhatsApp et vous recevez le prix avant le départ.",ls:"Service",lw:"Quand ?",lf:"Adresse de prise en charge",lt:"Destination",ld:"Date",lh:"Heure",lp:"Passagers",lb:"Bagages",ln:"Votre nom",lc:"Siège bébé ou rehausseur",send:"Recevoir mon devis gratuit",lr:"Se souvenir de mes informations sur cet appareil pour réserver plus vite",mes:"Vos informations sont déjà remplies : il ne reste qu'à réserver.",hi:"Bon retour",again:"Refaire mon dernier trajet",back:"Trajet retour",forget:"Effacer mes informations",fs2:"Gratuit et sans engagement. Paiement par lien sécurisé, carte bancaire ou espèces.",
 pf:"Ex. : 12 rue de la Paix, 75002 Paris",pt:"Ex. : votre hôtel ou une adresse",opt:"Facultatif",lkd:"Votre demande",kdk:"Demande",lsd:"Sens",ltA:"Adresse de destination",flA:"Numéro de vol",flR:"Numéro de train",flh:"Important : il nous permet de suivre votre {x} en temps réel et de préparer un accueil parfait, même en cas de retard.",flx:["vol","train"],
 se:"Nos services",sh:"Où que vous alliez, en première classe",sl:"De l'aéroport à l'hôtel, de la gare au rendez-vous d'affaires : un seul interlocuteur, un seul véhicule haut de gamme.",more:"Réserver ce trajet",
@@ -421,7 +422,7 @@ hello:"Bonjour MAXI CAB VIP, je souhaite un devis.",free:"Bonjour MAXI CAB VIP, 
 own:"✎ Autre lieu : j'écris mon adresse de prise en charge",ownB:"← Choisir un terminal ou une gare dans la liste",pfO:"Ex. : un hôtel près de l'aéroport, ou l'adresse où vous êtes",lm:"Terminal ou gare",mpl:"Point de rencontre",k:{mp:"Point de rencontre",place:"Terminal / gare",svc:"Service",dir:"Sens",pk:"Prise en charge",fl:"Vol / train",from:"Adresse de prise en charge",to:"Destination",when:"Quand",pax:"Passagers",bags:"Bagages",child:"Siège enfant",yes:"oui",name:"Nom",on:"le",at:"à"}},
 en:{n1:"Services",n2:"Vehicle",n3:"Booking",n4:"FAQ",n5:"Contact",n6:"Reviews",book:"Book",t0:"★ 4.99/5 · 101 customer reviews",ae:"Customer reviews",ah:"Our customers say it better than we do",as1:"101 customer ratings over the last 12 months",as2:"25 out of 26 ratings at 5 stars",as3:"in the last 90 days",an:"Ratings and comments left by customers at the end of their ride with our chauffeur, on the app of a Paris taxi booking company. Figures as of 11 December 2026. Comments are shown exactly as written, in their original language.",
 eye:"VIP taxi · Paris & Île-de-France",h1:"Your private chauffeur in Paris",hp:"A 7-seat Mercedes V-Class for airport and station transfers, sightseeing and long-distance trips. Free quote on WhatsApp, 24/7.",
-b0:"Book online",b1:"Get a quote",b2:"Our services",t1:"Official taxi · dedicated lanes",t2:"Real-time flight tracking",t3:"Available 24/7",t5:"Secure payment · card · cash",t4:"Français · English · Español",
+b0:"Book online",b1:"Book my return trip",b2:"Save your chauffeur",t1:"Official taxi · dedicated lanes",t2:"Real-time flight tracking",t3:"Available 24/7",t5:"Secure payment · card · cash",t4:"Français · English · Español",
 fh:"Request a quote",fl:"It takes 30 seconds: your request is sent via WhatsApp and you get the price before your ride.",ls:"Service",lw:"When?",lf:"Pick-up address",lt:"Destination",ld:"Date",lh:"Time",lp:"Passengers",lb:"Luggage",ln:"Your name",lc:"Baby seat or booster",send:"Get my free quote",lr:"Remember my details on this device for faster booking",mes:"Your details are already filled in, so all that is left is to book.",hi:"Welcome back",again:"Book my last ride again",back:"Return trip",forget:"Clear my details",fs2:"Free, no obligation. Pay by secure link, card or cash.",
 pf:"E.g. 12 rue de la Paix, 75002 Paris",pt:"E.g. your hotel or an address",opt:"Optional",lkd:"Your request",kdk:"Request",lsd:"Direction",ltA:"Destination address",flA:"Flight number",flR:"Train number",flh:"Important: it lets us track your {x} in real time and prepare a perfect welcome, even if you are delayed.",flx:["flight","train"],
 se:"Our services",sh:"Wherever you're going, travel first class",sl:"From the airport to your hotel, from the station to your business meeting: one contact, one premium vehicle.",more:"Book this ride",
@@ -433,7 +434,7 @@ hello:"Hello MAXI CAB VIP, I'd like a quote.",free:"Hello MAXI CAB VIP, I have a
 own:"✎ Somewhere else: I'll type my pick-up address",ownB:"← Choose a terminal or station from the list",pfO:"E.g. a hotel near the airport, or where you are now",lm:"Terminal or station",mpl:"Meeting point",k:{mp:"Meeting point",place:"Terminal / station",svc:"Service",dir:"Direction",pk:"Pick-up",fl:"Flight / train",from:"Pick-up address",to:"Destination",when:"When",pax:"Passengers",bags:"Luggage",child:"Child seat",yes:"yes",name:"Name",on:"on",at:"at"}},
 es:{n1:"Servicios",n2:"Vehículo",n3:"Reserva",n4:"Preguntas",n5:"Contacto",n6:"Opiniones",book:"Reservar",t0:"★ 4,99/5 · 101 opiniones de clientes",ae:"Opiniones de clientes",ah:"Nuestros clientes lo dicen mejor que nosotros",as1:"101 valoraciones de clientes en los últimos 12 meses",as2:"25 de 26 valoraciones con 5 estrellas",as3:"en los últimos 90 días",an:"Valoraciones y comentarios dejados por clientes al final de su trayecto con nuestro chófer, en la aplicación de una central de reservas de taxis de París. Cifras a 11 de diciembre de 2026. Comentarios reproducidos tal como se escribieron, en su idioma original.",
 eye:"Taxi VIP · París e Île-de-France",h1:"Su chófer privado en París",hp:"Mercedes Clase V de 7 plazas para traslados a aeropuertos y estaciones, visitas turísticas y viajes de larga distancia. Presupuesto gratuito por WhatsApp, 24 h.",
-b0:"Reservar en línea",b1:"Pedir presupuesto",b2:"Nuestros servicios",t1:"Taxi oficial · carriles dedicados",t2:"Seguimiento de vuelos en tiempo real",t3:"Disponible 24 h, 7 días",t5:"Pago seguro · tarjeta · efectivo",t4:"Français · English · Español",
+b0:"Reservar en línea",b1:"Reservar mi regreso",b2:"Guardar su chófer",t1:"Taxi oficial · carriles dedicados",t2:"Seguimiento de vuelos en tiempo real",t3:"Disponible 24 h, 7 días",t5:"Pago seguro · tarjeta · efectivo",t4:"Français · English · Español",
 fh:"Solicite su presupuesto",fl:"Solo 30 segundos: su solicitud se envía por WhatsApp y recibe el precio antes del trayecto.",ls:"Servicio",lw:"¿Cuándo?",lf:"Dirección de recogida",lt:"Destino",ld:"Fecha",lh:"Hora",lp:"Pasajeros",lb:"Maletas",ln:"Su nombre",lc:"Silla de bebé o alzador",send:"Recibir mi presupuesto gratis",lr:"Recordar mis datos en este dispositivo para reservar más rápido",mes:"Sus datos ya están rellenados: solo le queda reservar.",hi:"Bienvenido de nuevo",again:"Repetir mi último trayecto",back:"Trayecto de vuelta",forget:"Borrar mis datos",fs2:"Gratis y sin compromiso. Pago mediante enlace seguro, tarjeta o efectivo.",
 pf:"Ej.: 12 rue de la Paix, 75002 París",pt:"Ej.: su hotel o una dirección",opt:"Opcional",lkd:"Su solicitud",kdk:"Solicitud",lsd:"Sentido",ltA:"Dirección de destino",flA:"Número de vuelo",flR:"Número de tren",flh:"Importante: nos permite seguir su {x} en tiempo real y preparar una recogida perfecta, incluso si hay retraso.",flx:["vuelo","tren"],
 se:"Nuestros servicios",sh:"Vaya donde vaya, viaje en primera",sl:"Del aeropuerto al hotel, de la estación a su reunión de negocios: un solo interlocutor y un vehículo de alta gama.",more:"Reservar este trayecto",
@@ -566,8 +567,10 @@ function seg(){
   $("seg").innerHTML = W[cur].map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="${i===curW}">${esc(w[0])}<small>${esc(w[1])}</small></button>`).join("");
   $("ld").hidden = $("lh").hidden = curW !== 1;
 }
+(function nb(o){for(const k in o){const v=o[k];if(typeof v==="string")o[k]=v.replace(/ ([?!:;»])/g,"\u00a0$1").replace(/« /g,"«\u00a0").replace(/(Classe|Clase) V/g,"$1\u00a0V");else if(v&&typeof v==="object")nb(v);}})([T,FAQ,WHY,STEPS,SPEC,S]);
 function render(l){
   cur = l; const t = T[l];
+  $("hret").href="reserver/?sens=retour&lang="+l; $("hsav").href="carte/votre-chauffeur-"+l+".vcf";
   document.documentElement.lang = l;
   document.querySelectorAll("[data-t]").forEach(e => { if (t[e.dataset.t] != null) e.textContent = t[e.dataset.t]; });
   document.querySelectorAll("[data-p]").forEach(e => { e.placeholder = t[e.dataset.p]; });
@@ -664,7 +667,8 @@ $("forget").addEventListener("click",()=>{try{localStorage.removeItem(MK)}catch(
 let saved = null;
 try { saved = localStorage.getItem("mcv-lang"); } catch (e) {}
 const nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
-render(T[saved] ? saved : (T[nav] ? nav : "en"));
+const ql = new URLSearchParams(location.search).get("lang");
+render(T[ql] ? ql : T[saved] ? saved : (T[nav] ? nav : "en"));
 { const m = memGet(); if (m) fillFrom(m, false); meBox(); }
 { const q = new URLSearchParams(location.search).get("s"), QS = {aeroports:0, aeroport:0, gares:1, gare:1, parcs:2, shopping:2, dispo:3, mesure:4};
   if (q && QS[q] != null) { $("fs").value = QS[q]; RET = false; pts(); } }
