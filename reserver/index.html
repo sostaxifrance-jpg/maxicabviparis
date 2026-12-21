@@ -324,7 +324,7 @@ const eur=n=>n.toLocaleString(L==="en"?"en-GB":L,{style:"currency",currency:"EUR
 const P=()=>sel.k==="hour"?n.h*sel.ph:(dir==="A"?sel.pA:sel.pB), arP=()=>Math.round((sel.pA+sel.pB)*0.9), tot=()=>sel?($("rt").checked&&sel.k!=="hour"?arP():P()):0, hrs=()=>sel.k==="rail"||sel.k==="hour"||sel.id==="par-dis"?24:48, pick=()=>!!sel&&dir==="A"&&sel.ap, dep=()=>Math.round(tot()*75)/100, eur2=n=>n.toLocaleString(L==="en"?"en-GB":L,{style:"currency",currency:"EUR",minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 let L="fr", step=1, sel=null, dir="A", n={pax:2,big:2,med:0,cab:2,h:3}, payMode="online", REF="";
 try{const s=localStorage.getItem("mcv-lang"); if(T[s])L=s;}catch(e){}
-const qs=new URLSearchParams(location.search); if(T[qs.get("lang")])L=qs.get("lang");
+const qs=new URLSearchParams(location.search); if(T[qs.get("lang")])L=qs.get("lang"); if(qs.get("sens")==="retour")dir="D";
 {const K={aeroports:"air",aeroport:"air",gares:"rail",gare:"rail",parcs:"dis",shopping:"dis",dispo:"hour"}[qs.get("service")]; if(K)R.sort((a,b)=>(b.k===K)-(a.k===K));}
 
 function render(){
