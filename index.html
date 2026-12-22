@@ -748,7 +748,7 @@ const nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
 const ql = new URLSearchParams(location.search).get("lang");
 render(T[ql] ? ql : T[saved] ? saved : (T[nav] ? nav : "en"));
 { const m = memGet(); if (m) fillFrom(m, false); meBox(); }
-{ const q = new URLSearchParams(location.search).get("s"), QS = {aeroports:0, aeroport:0, gares:1, gare:1, parcs:2, shopping:2, dispo:3, mesure:4};
+{ const q = new URLSearchParams(location.search).get("s"), QS = {aeroports:0, aeroport:0, gares:1, gare:1, parcs:2, shopping:2, dispo:3, city:4, citytour:4, mesure:5};
   if (q && QS[q] != null) { $("fs").value = QS[q]; RET = false; pts(); } }
 }
 </script>
