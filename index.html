@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAXI CAB VIP Paris – Mercedes Classe V Exclusive</title>
-<meta name="description" content="Mercedes Classe V Exclusive 7 places à Paris : aéroports Roissy CDG, Orly, Le Bourget, Beauvais, gares, Disneyland, city tour, mise à disposition, longue distance. Devis gratuit 24h/24 sur WhatsApp.">
+<meta name="description" content="Mercedes Classe V Exclusive 7 places à Paris : aéroports Roissy CDG, Orly, Le Bourget, Beauvais, gares, City Tour, mise à disposition, Disneyland Paris, longue distance. Devis gratuit 24h/24 sur WhatsApp.">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="canonical" href="https://maxicabviparis.com/">
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maxicabviparis.com/">
 <meta property="og:title" content="MAXI CAB VIP Paris – Mercedes Classe V Exclusive">
-<meta property="og:description" content="Aéroports, gares, Disneyland, city tour, longue distance. Devis gratuit 24h/24 sur WhatsApp. FR · EN · ES">
+<meta property="og:description" content="Aéroports, gares, City Tour, mise à disposition, Disneyland Paris, longue distance. Devis gratuit 24h/24 sur WhatsApp. FR · EN · ES">
 <meta property="og:image" content="https://maxicabviparis.com/img/partage.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -483,7 +483,7 @@ const KD={fr:["Longue distance","Europe","Salon professionnel","Mariage / évén
 const DCH=["Disneyland Paris","Parc Astérix","La Vallée Village","Galeries Lafayette"];
 let curK=-1;
 const SV=p=>p.s===2?1:0;
-const FBG=["aeroports","gares","parcs","dispo","citytour","mesure"]; let fbgCur="",fbgI=0;
+const ORD=[0,1,4,3,2,5]; /* ordre affiche : aeroports, gares, City Tour, mise a disposition, parcs, sur mesure */ const FBG=["aeroports","gares","parcs","dispo","citytour","mesure"]; let fbgCur="",fbgI=0;
 function updFbg(){ const sv=+$("fs").value; let k=FBG[sv]||""; if(sv===0){ const p=PTS[+(isDep()?$("tm"):$("fm")).value]; if(p&&p.s===1)k=/Beauvais/.test(p.n.fr)?"beauvais":"bourget"; else if(p&&/Orly/.test(p.n.fr))k="orly"; } if(sv===2&&/ast[ée]rix/i.test($("ft").value))k="asterix";
  if(k===fbgCur)return; fbgCur=k; const L2=document.querySelectorAll(".fbg i"); L2[fbgI].classList.remove("on"); fbgI^=1; L2[fbgI].style.backgroundImage=`url(img/${k}.jpg)`; L2[fbgI].classList.add("on"); }
 
@@ -665,12 +665,12 @@ function render(l){
   document.querySelectorAll("[data-p]").forEach(e => { e.placeholder = t[e.dataset.p]; });
   document.querySelectorAll(".lang").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
   const sv = $("fs").value;
-  $("fs").innerHTML = S.map((s,i)=>`<option value="${i}">${esc(s[l][0])}</option>`).join("");
+  $("fs").innerHTML = ORD.map(i=>[S[i],i]).map(([s,i])=>`<option value="${i}">${esc(s[l][0])}</option>`).join("");
   if (sv) $("fs").value = sv;
   const keepP = $("fp").value || "1", keepB = $("fb").value || "1";
   $("fp").innerHTML = [1,2,3,4,5,6,7,"8+"].map(n=>`<option>${n}</option>`).join(""); $("fp").value = keepP;
   $("fb").innerHTML = [0,1,2,3,4,5,6,7,8,"9+"].map(n=>`<option>${n}</option>`).join(""); $("fb").value = keepB;
-  $("cards").innerHTML = S.map((s,i)=>`<article class="svc rv"><img src="img/${s.img}.jpg" alt="" loading="lazy"${s.img==="citytour"?' style="object-position:4% 50%"':""}><div><h3>${esc(s[l][0])}</h3><p>${esc(s[l][1])}</p><button type="button" data-s="${i}">${esc(t.more)}</button></div></article>`).join("");
+  $("cards").innerHTML = ORD.map(i=>[S[i],i]).map(([s,i])=>`<article class="svc rv"><img src="img/${s.img}.jpg" alt="" loading="lazy"${s.img==="citytour"?' style="object-position:4% 50%"':""}><div><h3>${esc(s[l][0])}</h3><p>${esc(s[l][1])}</p><button type="button" data-s="${i}">${esc(t.more)}</button></div></article>`).join("");
   $("why").innerHTML = WHY[l].map(w=>`<div class="w rv">${svg(IC[w[0]])}<h3>${esc(w[1])}</h3><p>${esc(w[2])}</p></div>`).join("");
   $("spec").innerHTML = SPEC[l].map(s=>`<li>${esc(s)}</li>`).join("");
   $("steps").innerHTML = STEPS[l].map(s=>`<li class="rv"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join("");
