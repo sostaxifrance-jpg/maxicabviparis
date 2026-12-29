@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="Courses">
+<meta name="theme-color" content="#0b0b0c">
+<title>Attribuer une course · MAXI CAB VIP</title>
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#151416;--gold:#d6b46a;--gold2:#f3dfa6;--ink:#f4efe4;--mute:#b4ab99;--line:#3a3226}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Jost,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 18px 60px}
+main>img{width:56px;height:56px;border-radius:50%;display:block;margin:0 auto 10px}
+h1{font:400 28px/1.2 Marcellus,serif;color:var(--gold2);text-align:center;margin:0 0 22px}
+h2{font:400 21px/1.25 Marcellus,serif;color:var(--gold2);margin:34px 0 14px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+input,textarea,select{width:100%;font:400 16px Jost,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}
+textarea{resize:vertical}#paste{height:96px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.g>.w{grid-column:1/-1}.g>div{min-width:0}
+button{font:500 16px Jost,sans-serif;border-radius:13px;padding:14px;width:100%;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:10px 0 0}
+button.go{color:#1a1408;background:linear-gradient(120deg,var(--gold),var(--gold2) 50%,var(--gold));border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.5 Jost,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0}
+.h{font-size:14px;color:var(--mute);margin:8px 0 0}
+canvas{width:100%;border-radius:12px;display:block;margin:14px 0 0}
+.row{display:flex;gap:8px;align-items:center;margin:0 0 8px}.row button{margin:0}.row .x{width:48px;flex:none;padding:14px 0}
+.row .o{text-align:left;font-weight:400;font-size:15px}
+#say{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold2);color:#1a1408;border-radius:99px;padding:10px 18px;font-weight:500;white-space:nowrap}
+</style>
+</head>
+<body><main>
+<img src="../img/icon.png" alt="MAXI CAB VIP">
+<h1>Attribuer une course</h1>
+<div id="saved" hidden><h2 style="margin-top:0">Courses en cours</h2><div id="sl"></div></div>
+<label for="paste">Collez ici le courriel de réservation : les champs se remplissent</label>
+<textarea id="paste"></textarea>
+<h2>La course</h2>
+<div class="g">
+ <div><label for="d">Date</label><input id="d" type="date"></div>
+ <div><label for="t">Heure</label><input id="t" type="time"></div>
+ <div><label for="fl">Vol ou train</label><input id="fl" autocapitalize="characters"></div>
+ <div><label for="typ">Type</label><select id="typ"><option value="air">Arrivée aéroport</option><option value="gare">Arrivée gare</option><option value="dep">Prise en charge à une adresse</option></select></div>
+ <div class="w"><label for="from">Prise en charge</label><input id="from"></div>
+ <div class="w"><label for="to">Destination</label><input id="to"></div>
+ <div><label for="pax">Passagers</label><input id="pax" inputmode="numeric"></div>
+ <div><label for="bag">Bagages</label><input id="bag"></div>
+ <div class="w"><label for="kid">Siège enfant</label><select id="kid"><option value="">Non</option><option value="oui">Oui</option></select></div>
+ <div class="w"><label for="sg">Nom sur la pancarte</label><input id="sg" maxlength="60" autocapitalize="characters"></div>
+ <div><label for="lg">Langue du client</label><select id="lg"><option value="fr">Français</option><option value="en">Anglais</option><option value="es">Espagnol</option></select></div>
+ <div><label for="eur">Prix pour le chauffeur</label><input id="eur" inputmode="decimal" placeholder="facultatif"></div>
+ <div class="w"><label for="note">Précision pour le chauffeur</label><input id="note"></div>
+</div>
+<h2>Le client, jamais envoyé au premier message</h2>
+<div class="g">
+ <div><label for="nm">Nom</label><input id="nm"></div>
+ <div><label for="ph">Téléphone</label><input id="ph" type="tel"></div>
+</div>
+<div id="flbox"><h2>Faire confirmer le vol au client</h2>
+<div><label for="real">Heure d'arrivée que vous avez vérifiée (heure de Paris)</label><input id="real" type="time"></div>
+<button type="button" id="askc">Écrire au client sur WhatsApp</button></div>
+<h2>1. Proposer la course à un chauffeur</h2>
+<pre id="m1"></pre>
+<button type="button" class="go" id="send1">Envoyer sur WhatsApp</button>
+<button type="button" id="copy1">Copier le message</button>
+<div id="imgbox"><canvas id="cv" width="1600" height="1200" role="img" aria-label="Aperçu de la pancarte"></canvas>
+<button type="button" id="img">Envoyer l'image de la pancarte</button></div>
+<h2>2. Il a accepté : donner le contact du client</h2>
+<pre id="m2"></pre>
+<button type="button" id="send2">Envoyer le contact sur WhatsApp</button>
+<h2>Terminé</h2>
+<button type="button" id="new">Nouvelle course</button>
+<p class="h">Tout reste sur cet appareil. Une course s'efface d'elle-même 7 jours après sa date.</p>
+</main><div id="say" role="status" hidden></div>
+<script>
+"use strict";
+const $=i=>document.getElementById(i), F=["d","t","fl","typ","from","to","pax","bag","kid","sg","lg","eur","note","nm","ph","real"], KEY="courses";
+let id=null, logo=new Image();
+const val=i=>$(i).value.trim();
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}, store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+function say(x){$("say").textContent=x;$("say").hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$("say").hidden=true,2200);}
+/* retire tout téléphone ou courriel glissé dans un texte libre */
+const clean=x=>x.replace(/\S+@\S+/g,"(contact retiré)").replace(/(?:\+|00)?\d(?:[\s.\-()]?\d){8,}/g,"(contact retiré)").replace(/\s{2,}/g," ").trim();
+const LOC={fr:"fr-FR",en:"en-GB",es:"es-ES"};
+const day=(l="fr")=>val("d")?new Date(val("d")+"T12:00").toLocaleDateString(LOC[l],{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
+const signUrl=()=>new URL("../pancarte/",location.href).href.split("#")[0]+"#"+new URLSearchParams({n:val("sg").toUpperCase(),l:val("lg")}).toString().replace(/\+/g,"%20");
+function msg1(){
+ const a=val("typ"), arr=a!=="dep", L=["*COURSE À CONFIRMER · MAXI CAB VIP*",""], p=(k,v)=>{if(v)L.push(k+" : "+v)};
+ p("📅 Date",day()); p(arr?"⏰ Arrivée prévue":"⏰ Prise en charge",val("t").replace(":"," h ")); p(a==="gare"?"🚄 Train":"✈️ Vol",val("fl").toUpperCase());
+ p("📍 Prise en charge",clean(val("from"))); p("🏁 Destination",clean(val("to"))); p("👥 Passagers",val("pax")); p("🧳 Bagages",val("bag")); if(val("kid"))L.push("👶 Siège enfant demandé");
+ p("ℹ️ Précision",clean(val("note"))); if(val("eur"))p("💶 Pour vous",val("eur").replace(/\s*€$/,"")+" €");
+ if(arr&&val("sg"))L.push("","🪧 Pancarte à afficher sur votre tablette :","*"+val("sg").toUpperCase()+"*",signUrl());
+ if(arr)L.push("",a==="gare"?"Accueil en tête de train, pancarte en main, avant l'arrivée.":"Accueil juste après la douane, pancarte en main. Merci de suivre le vol en direct.");
+ L.push("","Répondez *OK* pour prendre la course. Je vous envoie ensuite le contact du client."); return L.join("\n");
+}
+function msg2(){return ["*COURSE CONFIRMÉE · MAXI CAB VIP*","",[day(),val("t").replace(":"," h "),val("fl").toUpperCase()].filter(Boolean).join(" · "),"Client : "+(val("nm")||"…"),"Téléphone : "+(val("ph")||"…"),"","Ce contact sert uniquement à cette course. Merci de me prévenir quand le client est à bord, puis à l'arrivée."].join("\n");}
+function msgC(){const n=val("nm"),f=val("fl").toUpperCase(),h=val("real")||val("t"),l=val("lg"),d=day(l),g=val("typ")==="gare";
+ return {fr:`Bonjour${n?" "+n:""}, ici MAXI CAB VIP.\nNous avons trouvé votre ${g?"train":"vol"} ${f}, ${d}, arrivée prévue à ${h.replace(":"," h ")} (heure de Paris).\nEst-ce bien le bon ? Merci de nous le confirmer.`,
+ en:`Hello${n?" "+n:""}, this is MAXI CAB VIP.\nWe found your ${g?"train":"flight"} ${f}, ${d}, due to arrive at ${h} (Paris time).\nIs this the right one? Please confirm.`,
+ es:`Hola${n?" "+n:""}, somos MAXI CAB VIP.\nHemos encontrado su ${g?"tren":"vuelo"} ${f}, ${d}, con llegada prevista a las ${h} (hora de París).\n¿Es el correcto? Por favor, confírmenoslo.`}[l];}
+function draw(){
+ const c=$("cv"),x=c.getContext("2d"),W=1600,H=1200; x.fillStyle="#000";x.fillRect(0,0,W,H);
+ x.strokeStyle="#d6b46a";x.lineWidth=5;x.beginPath();x.roundRect(24,24,W-48,H-48,34);x.stroke();
+ if(logo.complete&&logo.naturalWidth){x.save();x.beginPath();x.arc(W/2,140,80,0,7);x.clip();x.drawImage(logo,W/2-80,60,160,160);x.restore();}
+ x.textAlign="center";x.textBaseline="middle";x.fillStyle="#f3dfa6";x.font="66px Marcellus, serif";x.fillText({fr:"Bienvenue",en:"Welcome",es:"Bienvenidos"}[val("lg")],W/2,282);
+ x.fillStyle="#d6b46a";x.font="40px Marcellus, serif";if("letterSpacing" in x)x.letterSpacing="9px";x.fillText("MAXI CAB VIP",W/2,1112);if("letterSpacing" in x)x.letterSpacing="0px";
+ const w=(val("sg")||"Nom du client").toUpperCase().split(/\s+/); let s=430,ls=[];
+ for(;s>30;s-=4){x.font=s+"px Marcellus, serif"; ls=[];let cur="";for(const k of w){const t=cur?cur+" "+k:k; if(x.measureText(t).width<=1440||!cur)cur=t;else{ls.push(cur);cur=k;}}ls.push(cur); if(ls.length*s*1.1<=690&&ls.every(q=>x.measureText(q).width<=1440))break;}
+ x.fillStyle=x.strokeStyle="#fff";x.lineWidth=s*.022;x.lineJoin="round";
+ ls.forEach((q,i)=>{const y=695+(i-(ls.length-1)/2)*s*1.1;x.fillText(q,W/2,y);x.strokeText(q,W/2,y);});
+}
+function save(){
+ if(!F.some(i=>["typ","lg","kid"].includes(i)?false:val(i)))return; id=id||Date.now().toString(36);
+ const o={id};F.forEach(i=>o[i]=$(i).value);store([o,...load().filter(c=>c.id!==id)].slice(0,30));list();
+}
+function list(){
+ const lim=Date.now()-7*864e5, a=load().filter(c=>!c.d||new Date(c.d+"T23:59").getTime()>lim); store(a);
+ $("saved").hidden=!a.length;
+ $("sl").replaceChildren(...a.sort((p,q)=>(p.d+p.t).localeCompare(q.d+q.t)).map(c=>{const r=document.createElement("div"),o=document.createElement("button"),x=document.createElement("button");r.className="row";o.type=x.type="button";o.className="o";x.className="x";
+  o.textContent=[c.d?c.d.split("-").reverse().slice(0,2).join("/"):"",c.t,c.fl,c.sg||c.nm||c.from].filter(Boolean).join(" · ");o.onclick=()=>{id=c.id;F.forEach(i=>$(i).value=c[i]??"");paint();scrollTo({top:$("paste").offsetTop,behavior:"smooth"});};
+  x.textContent="✕";x.setAttribute("aria-label","Effacer cette course");x.onclick=()=>{store(load().filter(q=>q.id!==c.id));if(id===c.id)id=null;list();};r.append(o,x);return r;}));
+}
+function paint(){$("m1").textContent=msg1();$("m2").textContent=msg2();const arr=val("typ")!=="dep";$("imgbox").hidden=!arr;$("flbox").hidden=!val("fl");draw();}
+function parse(x){
+ const keys={"trajet":"trip","sens":"dir","date et heure":"when","vol / train":"fl","adresse":"ad","passagers":"pax","bagages":"bag","siège enfant":"kid","nom":"nm","nom sur la tablette":"sg","téléphone":"ph","précision":"ms","langue":"lang","durée":"dur","retour":"ret"};
+ const other=/^(référence|prix total|aller-retour|paiement|e?-?mail|email|code parrain.*|offres par.*|facture.*)$/i, ln=x.split(/\r?\n/).map(s=>s.replace(/\*/g,"").trim()).filter(Boolean), o={};
+ for(let i=0;i<ln.length;i++){
+  const m=ln[i].match(/^(.{2,40}?)\s*[:\t]\s*(.*)$/), whole=ln[i].replace(/\s*:$/,"").toLowerCase(); let k,v;
+  if(m&&keys[m[1].trim().toLowerCase()]){k=keys[m[1].trim().toLowerCase()];v=m[2];} else if(keys[whole])k=keys[whole]; else continue;
+  if(!v){const nx=ln[i+1]||"",nk=nx.replace(/\s*:.*$/,"").toLowerCase(); if(keys[nk]||other.test(nk))continue; v=nx;i++;}
+  if(o[k]===undefined)o[k]=v.trim();
+ }
+ if(!o.when&&!o.trip&&!o.fl)return false;
+ const g=k=>o[k]&&o[k]!=="-"?o[k]:"", w=g("when").match(/(\d{2})\/(\d{2})\/(\d{4}).*?(\d{2}:\d{2})/), leg=g("trip").split("⇄").map(s=>s.trim()), s=g("dir").toLowerCase(), hour=/city|disposition/.test(s), parisDis=/^paris$/i.test(leg[0])&&/disney/i.test(leg[1]||"");
+ id=null; $("d").value=w?`${w[3]}-${w[2]}-${w[1]}`:"";$("t").value=w?w[4]:"";$("fl").value=g("fl");$("real").value="";$("eur").value="";
+ let from,to; const ad=g("ad");
+ if(hour){from=ad;to=[g("trip"),g("dur").replace(/\s*\(.*$/,"")].filter(Boolean).join(", ");}
+ else if(parisDis)[from,to]=/retour/.test(s)?[leg[1],ad]:[ad,leg[1]];
+ else [from,to]=/arrivée|aller/.test(s)?[leg[0],ad]:[ad,leg[0]];
+ $("from").value=from||"";$("to").value=to||"";
+ $("typ").value=hour||parisDis||!/arrivée|aller/.test(s)?"dep":/gare/i.test(leg[0])?"gare":"air";
+ $("pax").value=g("pax");$("bag").value=g("bag");$("kid").value=/oui/i.test(g("kid"))?"oui":"";$("sg").value=g("sg");$("nm").value=g("nm");$("ph").value=g("ph");
+ $("lg").value={EN:"en",ES:"es"}[g("lang").toUpperCase()]||"fr";$("note").value=[g("ms"),g("ret")?"Retour demandé le "+g("ret").replace(/(\d{4})-(\d\d)-(\d\d)/,"$3/$2/$1"):""].filter(Boolean).join(". ");
+ return true;
+}
+const tel=x=>{let n=x.replace(/\(0\)/g,"").replace(/[^\d+]/g,"");if(n[0]==="+")n=n.slice(1);else if(n.startsWith("00"))n=n.slice(2);else if(/^0\d{9}$/.test(n))n="33"+n.slice(1);return n.replace(/\D/g,"");};
+const wa=(m,n="")=>{save();window.open("https://wa.me/"+n+"?text="+encodeURIComponent(m),"_blank","noopener");};
+$("paste").addEventListener("input",()=>{const x=$("paste").value;if(x.length<20)return;if(parse(x)){$("paste").value="";paint();save();say("Champs remplis, vérifiez-les");}});
+F.forEach(i=>$(i).addEventListener("input",paint));F.forEach(i=>$(i).addEventListener("change",()=>{paint();save();}));
+$("send1").onclick=()=>wa(msg1());
+$("copy1").onclick=async()=>{try{await navigator.clipboard.writeText(msg1());say("Message copié");}catch(e){say("Copie impossible, sélectionnez le texte");}};
+$("send2").onclick=()=>{if(!val("ph")){$("ph").focus();say("Ajoutez le téléphone du client");return;}wa(msg2());};
+$("askc").onclick=()=>{if(!val("ph")){$("ph").focus();say("Ajoutez le téléphone du client");return;}wa(msgC(),tel(val("ph")));};
+$("img").onclick=()=>{if(!val("sg")){$("sg").focus();say("Ajoutez le nom de la pancarte");return;}draw();$("cv").toBlob(async b=>{const f=new File([b],"pancarte.png",{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});}catch(e){}}
+ else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}},"image/png");};
+$("new").onclick=()=>{save();id=null;F.forEach(i=>$(i).value="");$("typ").value="air";$("lg").value="fr";paint();scrollTo({top:0,behavior:"smooth"});};
+logo.onload=draw;logo.src="../img/icon.png";list();paint();
+if(document.fonts)document.fonts.load("60px Marcellus").then(draw).catch(()=>{});
+</script>
+</body></html>

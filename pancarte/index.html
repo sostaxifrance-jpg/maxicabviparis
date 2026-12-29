@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Pancarte">
+<meta name="theme-color" content="#000000">
+<title>Pancarte d'accueil · MAXI CAB VIP</title>
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#d6b46a;--gold2:#f3dfa6;--ink:#f4efe4;--mute:#b4ab99;--line:#3a3226}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:Jost,system-ui,sans-serif}
+[hidden]{display:none!important}
+/* réglage */
+#form{max-width:460px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 40px}
+#form img{width:64px;height:64px;border-radius:50%;display:block;margin:0 auto 12px}
+h1{font:400 28px/1.2 Marcellus,serif;color:var(--gold2);text-align:center;margin:0 0 24px}
+label,.lb{display:block;font-size:14px;color:var(--mute);margin:0 0 7px}
+input{width:100%;font:500 20px Jost,sans-serif;color:var(--ink);background:#151416;border:1px solid var(--line);border-radius:14px;padding:15px;margin:0 0 20px;text-transform:uppercase}
+input::placeholder{color:#6d6558}
+input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 26px}
+.seg button{font:400 15px Jost,sans-serif;color:var(--ink);background:#151416;border:1px solid var(--line);border-radius:12px;padding:12px 4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:rgba(214,180,106,.16);border-color:var(--gold);color:var(--gold2)}
+#show{width:100%;font:500 18px Jost,sans-serif;color:#1a1408;background:linear-gradient(120deg,var(--gold),var(--gold2) 50%,var(--gold));border:0;border-radius:14px;padding:17px;cursor:pointer}
+.tip{font-size:14px;line-height:1.5;color:var(--mute);margin:18px 0 0;text-align:center}
+#last{margin:26px 0 0}
+#last button{font:400 15px Jost,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:9px 15px;margin:0 6px 8px 0;cursor:pointer}
+/* pancarte */
+#sign{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-user-select:none;user-select:none;padding:max(3.2vmin,env(safe-area-inset-top)) max(4vmin,env(safe-area-inset-right)) max(3.2vmin,env(safe-area-inset-bottom)) max(4vmin,env(safe-area-inset-left))}
+#sign::before{content:"";position:absolute;inset:1.6vmin;border:max(2px,.35vmin) solid var(--gold);border-radius:2.4vmin;pointer-events:none}
+#sign img{width:13vmin;height:13vmin;border-radius:50%;margin-top:2vmin;flex:none}
+#hi{font:400 5.4vmin/1.1 Marcellus,serif;color:var(--gold2);letter-spacing:.06em;margin:1.4vmin 0 0;flex:none;text-align:center}
+#box{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 2vmin}
+#nm{font:400 40px/1.08 Marcellus,serif;-webkit-text-stroke:.022em #fff;color:#fff;text-align:center;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:normal;max-width:100%}
+#br{font:400 3.2vmin/1 Marcellus,serif;color:var(--gold);letter-spacing:.22em;margin:0 0 2.6vmin;flex:none}
+</style>
+</head>
+<body>
+<form id="form" autocomplete="off">
+  <img src="../img/icon.png" alt="MAXI CAB VIP">
+  <h1>Pancarte d'accueil</h1>
+  <label for="n">Nom à afficher</label>
+  <input id="n" maxlength="60" placeholder="Famille Dupont" enterkeyhint="go">
+  <span class="lb">Mot d'accueil</span>
+  <div class="seg" id="lg">
+    <button type="button" data-l="fr">Français</button><button type="button" data-l="en">Anglais</button><button type="button" data-l="es">Espagnol</button><button type="button" data-l="">Aucun</button>
+  </div>
+  <button id="show" type="submit">Afficher la pancarte</button>
+  <p class="tip">Tournez l'appareil en largeur : le nom s'agrandit. Touchez l'écran deux fois pour revenir ici.</p>
+  <div id="last" hidden><span class="lb">Derniers noms</span><div id="ll"></div></div>
+</form>
+<div id="sign" hidden>
+  <img src="../img/icon.png" alt="">
+  <p id="hi"></p>
+  <div id="box"><div id="nm"></div></div>
+  <div id="br">MAXI CAB VIP</div>
+</div>
+<script>
+"use strict";
+const $=i=>document.getElementById(i), HI={fr:"Bienvenue",en:"Welcome",es:"Bienvenidos","":""};
+let lang="fr", lock=null, tap=0;
+const mem={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function seg(){document.querySelectorAll("#lg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));}
+function last(){const a=mem.get("pancarte",[]); $("last").hidden=!a.length; $("ll").replaceChildren(...a.map(x=>{const b=document.createElement("button"); b.type="button"; b.textContent=x; b.onclick=()=>{$("n").value=x; show();}; return b;}));}
+function fit(){
+  if($("sign").hidden)return;
+  const e=$("nm"), b=$("box"), w=b.clientWidth-parseFloat(getComputedStyle(b).paddingLeft)*2, h=b.clientHeight*.96; let z=Math.min(700,Math.floor(h));
+  for(;z>14;z-=z>120?4:1){e.style.fontSize=z+"px"; if(e.scrollWidth<=w+1&&e.offsetHeight<=h)break;}
+  z=Math.min(z,Math.floor(h*.72));
+  e.style.fontSize=z+"px";
+}
+async function awake(){try{lock=await navigator.wakeLock.request("screen");}catch(e){}}
+function show(){
+  const v=$("n").value.trim(); if(!v){$("n").focus();return;}
+  mem.set("pancarte",[v,...mem.get("pancarte",[]).filter(x=>x!==v)].slice(0,5));
+  $("nm").textContent=v; $("hi").textContent=HI[lang]; $("hi").hidden=!lang;
+  $("n").blur(); $("form").hidden=true; $("sign").hidden=false; fit(); awake();
+  const r=document.documentElement; if(r.requestFullscreen)r.requestFullscreen().catch(()=>{});
+}
+function back(){
+  $("sign").hidden=true; $("form").hidden=false; last();
+  if(lock){lock.release().catch(()=>{});lock=null;}
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+$("lg").addEventListener("click",e=>{if(e.target.dataset.l===undefined)return; lang=e.target.dataset.l; seg();});
+$("form").addEventListener("submit",e=>{e.preventDefault();show();});
+$("sign").addEventListener("click",()=>{const t=Date.now(), r=document.documentElement; if(!document.fullscreenElement&&r.requestFullscreen&&t-tap>=450)r.requestFullscreen().catch(()=>{}); if(t-tap<450)back(); tap=t;});
+new ResizeObserver(fit).observe($("box"));
+if(document.fonts)document.fonts.ready.then(fit);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("sign").hidden)awake();});
+function fromLink(){const h=new URLSearchParams(location.hash.slice(1)), v=h.get("n"); if(!v)return; $("n").value=v.slice(0,60); if(h.get("l") in HI)lang=h.get("l"); seg(); show();}
+seg(); last(); fromLink(); addEventListener("hashchange",fromLink);
+</script>
+</body>
+</html>
